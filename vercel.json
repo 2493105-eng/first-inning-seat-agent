@@ -1,0 +1,1 @@
+{"outputDirectory":"public","functions":{"api/recommend.py":{"includeFiles":"{engine.py,data/**,docs/**}","maxDuration":60}}}
