@@ -1,17 +1,64 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>첫 직관 · 한빛야구장</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#173c34;font:16px/1.6 system-ui,sans-serif}header{background:#103e33;color:white;padding:24px max(5vw,calc((100vw - 1000px)/2));border-bottom:5px solid #eaa454}header strong{font:700 22px Georgia,serif;letter-spacing:.03em}main{max-width:1040px;margin:auto;padding:30px 20px}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.065em;margin:0}h2{font-size:21px;margin:0 0 15px}p{margin:6px 0 16px}.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}section{background:#fff;border:1px solid #d0d7cc;border-radius:15px;padding:22px}label{display:block;font-weight:650;font-size:14px;margin:9px 0}input,textarea,select{font:inherit;border:1px solid #aabbb1;border-radius:7px;padding:9px;width:100%;color:inherit;background:white}input[type=checkbox]{width:auto}.row{display:flex;gap:12px}.row label{flex:1}button{border:0;border-radius:7px;font:inherit;font-weight:650;padding:10px 13px;cursor:pointer;background:#12563f;color:white;margin:4px 3px 2px 0}button.secondary{background:#e9eee7;color:#183e32}button:disabled{opacity:.5}small,summary{color:#4d635a}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}article{border-left:4px solid #c67936;padding:10px 15px;background:#faf6e9;margin:12px 0}.bar{height:12px;background:#d9914d;border-radius:3px}.track{background:#eef1eb}details{margin:13px 0}footer{margin-top:20px;color:#52655b;font-size:13px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
-</style><header><strong>FIRST INNING</strong>　/　한빛야구장</header><main><h1>첫 직관, 어디 앉을까?</h1><p>함께 가는 인원과 예산에 맞춰 가상 경기의 빈 좌석을 찾아보세요.</p><div class="grid"><section><h2>관람 조건</h2><form id="form"><div class="row"><label>관람 인원<input id="people" type="number" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><button value="agent">AI에게 묻기</button><button class="secondary" value="preview">좌석 미리보기</button><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-live="polite"><h2>좌석 안내</h2><div id="out">조건을 입력한 뒤 좌석을 찾아보세요. 미리보기는 API 키 없이 실행됩니다.</div></section></div><footer>교육용 가상 경기 · 실제 예매와 연결되지 않습니다. AI 답변에는 오류가 있을 수 있습니다.</footer></main>
+
+.seat-map{margin:0 0 20px;padding:14px;background:#f7f8f3;border:1px solid #d6e0d4;border-radius:12px}
+.seat-map h3{margin:0;font-size:17px}.seat-map svg{display:block;width:100%;height:auto;max-height:280px;margin:8px auto}
+.seat-map .zone path{stroke:#fff;stroke-width:2;transition:fill .18s,stroke .18s}
+.seat-map .zone text{font:700 13px system-ui,sans-serif;fill:#173c34;text-anchor:middle;pointer-events:none}
+.seat-map .zone.active path{fill:#126548;stroke:#173c34;stroke-width:3}
+.seat-map .zone.active text{fill:#fff}.map-legend{display:grid;gap:4px;font-size:13px}
+.map-legend span{display:flex;align-items:center;gap:7px}.map-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #748a7d;flex:none}
+.map-status{font-size:14px;font-weight:650;margin:12px 0 0;padding:9px 11px;background:#e8efe6;border-radius:7px;overflow-wrap:anywhere}
+.seat-map small{display:block;margin-top:5px}
+</style><header><strong>FIRST INNING</strong>　/　한빛야구장</header><main><h1>첫 직관, 어디 앉을까?</h1><p>함께 가는 인원과 예산에 맞춰 가상 경기의 빈 좌석을 찾아보세요.</p><div class="grid"><section><h2>관람 조건</h2><form id="form"><div class="row"><label>관람 인원<input id="people" type="number" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><button value="agent">AI에게 묻기</button><button class="secondary" value="preview">좌석 미리보기</button><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-live="polite"><h2>좌석 안내</h2>
+<div class="seat-map">
+  <h3>한빛야구장 좌석 배치도</h3>
+  <small>가상 구역의 이해를 돕는 개념도 · 실제 좌석 위치나 축척이 아닙니다.</small>
+  <svg viewBox="0 0 340 245" role="img" aria-labelledby="map-title map-desc">
+    <title id="map-title">한빛야구장 A, B, C 구역 개념도</title>
+    <desc id="map-desc">A는 응원단상 바로 앞, B는 응원단상 옆, C는 중앙 관람석입니다. 추천 결과의 구역을 강조합니다.</desc>
+    <rect x="0" y="0" width="340" height="245" rx="12" fill="#e9efe3"/>
+    <path d="M170 197L45 79Q170 -45 295 79Z" fill="#82b38a" stroke="#477d59" stroke-width="2"/>
+    <path d="M170 194L98 122L170 50L242 122Z" fill="#d9b68a"/>
+    <path d="M170 175L117 122L170 69L223 122Z" fill="#669e73"/>
+    <path d="M170 194L45 79M170 194L295 79" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <circle cx="170" cy="122" r="7" fill="#d9b68a"/>
+    <g fill="#fff"><rect x="166" y="190" width="8" height="8" rx="1" transform="rotate(45 170 194)"/><rect x="94" y="118" width="8" height="8" rx="1" transform="rotate(45 98 122)"/><rect x="166" y="46" width="8" height="8" rx="1" transform="rotate(45 170 50)"/><rect x="238" y="118" width="8" height="8" rx="1" transform="rotate(45 242 122)"/></g>
+    <g class="zone" data-section="B"><path d="M8 62L39 83L91 135L64 153L8 96Z" fill="#b9d3e6"/><text x="44" y="110">B구역</text></g>
+    <g class="zone" data-section="A"><path d="M66 156L95 137L151 193L122 215Z" fill="#f3c47d"/><text x="109" y="180">A구역</text></g>
+    <g class="zone" data-section="C"><path d="M130 218Q170 183 210 218L224 234Q170 247 116 234Z" fill="#c9d2b4"/><text x="170" y="230">C구역</text></g>
+    <path d="M48 139L61 128" stroke="#684522" stroke-width="5" stroke-linecap="round"/>
+    <text x="12" y="174" font-size="10" font-weight="700" fill="#684522">응원단상</text>
+    <path d="M48 164L53 137" stroke="#684522" stroke-width="1" stroke-dasharray="3 2"/>
+    <text x="170" y="30" font-size="12" text-anchor="middle" fill="#254b36">경기장</text>
+  </svg>
+  <div class="map-legend">
+    <span><i style="background:#f3c47d"></i>A구역 · 응원단상 바로 앞</span>
+    <span><i style="background:#b9d3e6"></i>B구역 · 응원단상 옆</span>
+    <span><i style="background:#c9d2b4"></i>C구역 · 중앙 관람석</span>
+    <span><i style="background:#126548"></i>추천 구역</span>
+  </div>
+  <p class="map-status" id="map-status">좌석을 추천받으면 해당 구역이 표시됩니다.</p>
+</div><div id="out">조건을 입력한 뒤 좌석을 찾아보세요. 미리보기는 API 키 없이 실행됩니다.</div></section></div><footer>교육용 가상 경기 · 실제 예매와 연결되지 않습니다. AI 답변에는 오류가 있을 수 있습니다.</footer></main>
 <script>
 const form=document.querySelector('form'),out=document.querySelector('#out'),won=n=>n.toLocaleString('ko-KR')+'원';
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+
+function highlightZone(best=null){
+  const zones=[...document.querySelectorAll('.seat-map .zone')];
+  const selected=zones.find(z=>best&&z.dataset.section===best.section);
+  zones.forEach(z=>z.classList.toggle('active',z===selected));
+  const status=document.getElementById('map-status');
+  status.textContent=selected?best.section+'구역 '+best.block+' 블록 · '+best.row+'열 '+best.seats.join('·')+'번 추천':'좌석을 추천받으면 해당 구역이 표시됩니다.';
+}
 form.onsubmit=async e=>{e.preventDefault();const mode=e.submitter.value;
 const d={mode};for(const id of ['people','students','budget'])d[id]=Number(document.getElementById(id).value);
 for(const id of ['goal','preference'])d[id]=document.getElementById(id).value;d.together=document.querySelector('#together').checked;
-out.textContent='확인 중…';const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
+highlightZone();out.textContent='확인 중…';const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
 try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await res.json();out.textContent='';if(x.error)throw Error(x.error);
 add(out,'small',mode==='agent'?'AI 에이전트':mode==='preview'?'좌석 데이터 미리보기':'권한 검사');add(out,'p',x.note);
-if(x.quotes!==null){const best=x.quotes.find(c=>c.eligible);if(best){const card=add(out,'article','');add(card,'strong',best.section+'구역 '+best.row+'열 '+best.seats.join('·')+'번');add(card,'p',won(best.total)+' · '+d.people+'명');add(card,'small',best.refs.join(' / '))}else{add(out,'article','현재 조건을 모두 만족하는 좌석이 없습니다.');const c=x.quotes.find(c=>c.match&&c.total>d.budget);if(c)add(out,'p','같은 관람 조건의 최저 총액은 '+won(c.total)+'입니다. 예산을 '+won(c.total-d.budget)+' 올리면 선택할 수 있어요.');}}
+if(x.quotes!==null){const best=x.quotes.find(c=>c.eligible);if(best){highlightZone(best);const card=add(out,'article','');add(card,'strong',best.section+'구역 '+best.row+'열 '+best.seats.join('·')+'번');add(card,'p',won(best.total)+' · '+d.people+'명');add(card,'small',best.refs.join(' / '))}else{add(out,'article','현재 조건을 모두 만족하는 좌석이 없습니다.');const c=x.quotes.find(c=>c.match&&c.total>d.budget);if(c)add(out,'p','같은 관람 조건의 최저 총액은 '+won(c.total)+'입니다. 예산을 '+won(c.total-d.budget)+' 올리면 선택할 수 있어요.');}}
 if(x.chart.length){add(out,'h3','후보별 총가격');add(out,'small','전체 예산 '+won(d.budget));const max=Math.max(d.budget,...x.chart.map(c=>c.total),1);for(const c of x.chart){add(out,'p',c.label+' · '+won(c.total));const t=add(out,'div','');t.className='track';const b=add(t,'div','');b.className='bar';b.style.width=(100*c.total/max)+'%'}}
 for(const [title,val] of [['검색한 문서',x.docs],['도구 실행 기록',x.log]]){const det=add(out,'details','');add(det,'summary',title);add(det,'pre',JSON.stringify(val,null,2))}
 }catch(err){out.textContent=err.message}finally{buttons.forEach(b=>b.disabled=false)}}
