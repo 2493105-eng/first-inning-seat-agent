@@ -42,12 +42,32 @@ def run():
             print('PASS 잘못된 입력 차단',changes)
         else:
             raise AssertionError(changes)
-    with patch.dict(os.environ,{'OPENAI_API_KEY':''}):
+    with patch.dict(os.environ,{'GEMINI_API_KEY':''}):
         try:
             respond(BASE|{'mode':'agent'})
         except ValueError as e:
-            assert 'OPENAI_API_KEY' in str(e)
+            assert 'GEMINI_API_KEY' in str(e)
             print('PASS API 키 미설정 안내')
         else:
             raise AssertionError('키 미설정 검증 실패')
+    with patch.dict(os.environ,{'GEMINI_API_KEY':'test-key','AI_DEMO_CODE':'test-only-code-123','VERCEL':'1'}):
+        for supplied in ('','wrong-code'):
+            try:
+                respond(BASE|{'mode':'agent','demo_code':supplied})
+            except ValueError as e:
+                assert '접속 코드' in str(e)
+                print('PASS AI 접속 코드 차단')
+            else:
+                raise AssertionError('AI 접속 코드 검증 실패')
+        assert best()==('A',[5,6],44000)
+        print('PASS 공개 미리보기는 접속 코드 없이 이용')
+    with patch.dict(os.environ,{'GEMINI_API_KEY':'test-key','AI_DEMO_CODE':'','VERCEL':'1'}):
+        try:
+            respond(BASE|{'mode':'agent'})
+        except ValueError as e:
+            assert 'AI_DEMO_CODE' in str(e)
+            print('PASS 공개 AI 접근 설정 누락 차단')
+        else:
+            raise AssertionError('공개 AI 접근 설정 검증 실패')
+
 if __name__=='__main__':run()

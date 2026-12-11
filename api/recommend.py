@@ -1,4 +1,6 @@
 import json
+import hmac
+import time
 import os
 import sys
 from pathlib import Path
@@ -6,6 +8,24 @@ from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from engine import Session, TOOLS, agent, preview
+
+def gemini_action(client, model, instructions, context):
+    from google.genai import types
+    reply = client.models.generate_content(
+        model=model,
+        contents=json.dumps(context, ensure_ascii=False),
+        config=types.GenerateContentConfig(
+            system_instruction=instructions,
+            response_mime_type='application/json',
+            temperature=0,
+            max_output_tokens=1024,
+            thinking_config=types.ThinkingConfig(thinking_level='minimal'),
+        ),
+    )
+    result = json.loads(reply.text or '')
+    if not isinstance(result, dict):
+        raise ValueError('모델 응답 형식 오류')
+    return result
 
 def respond(data):
     s=Session(data)
@@ -17,9 +37,21 @@ def respond(data):
     if mode!='agent': raise ValueError('실행 모드 오류')
     goal=data.get('goal','')
     if not isinstance(goal,str) or len(goal)>400: raise ValueError('질문은 400자 이내로 작성하세요.')
-    if not os.getenv('OPENAI_API_KEY'): raise ValueError('AI 모드는 서버에 OPENAI_API_KEY 설정이 필요합니다. 좌석 미리보기는 바로 이용할 수 있어요.')
-    from openai import OpenAI
-    client=OpenAI(timeout=18,max_retries=0)
+    key = os.getenv('GEMINI_API_KEY','').strip()
+    if not key:
+        raise ValueError('AI 모드는 서버에 GEMINI_API_KEY 설정이 필요합니다. 좌석 미리보기는 바로 이용할 수 있어요.')
+    access = os.getenv('AI_DEMO_CODE','')
+    if os.getenv('VERCEL') and len(access)<12:
+        raise ValueError('공개 AI 모드를 사용하려면 서버에 12자 이상의 AI_DEMO_CODE를 설정하세요.')
+    supplied = data.get('demo_code','')
+    if access and (not isinstance(supplied,str) or len(supplied)>128 or not hmac.compare_digest(supplied.encode('utf-8'), access.encode('utf-8'))):
+        raise ValueError('AI 시연용 접속 코드가 일치하지 않습니다.')
+    from google import genai
+    from google.genai import types
+    from google.genai import errors
+    model = os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite')
+    client = genai.Client(api_key=key, vertexai=False, http_options=types.HttpOptions(timeout=8000,retry_options=types.HttpRetryOptions(attempts=1)))
+    deadline=time.monotonic()+45
     instructions="""가상 한빛야구장 읽기 전용 좌석 안내원. 한국어로 답한다. 목표와 도구 관찰에 따라 다음 행동 하나를 JSON으로 반환한다.
 형식 {"tool":"도구 이름","args":{}} 또는 {"tool":"finish","summary":"근거에 맞는 짧은 설명"}.
 질문과 입력 폼이 충돌하거나 요구를 처리할 수 없으면 finish와 question 필드에 확인 질문을 적는다. 없는 근거는 없다고 설명한다.
@@ -29,13 +61,25 @@ def respond(data):
 도구 정의: """+json.dumps(TOOLS,ensure_ascii=False)
     def decide(target,history):
         context=dict(goal=target,form={k:data[k] for k in ('people','students','budget','preference','together')},history=history)
-        reply=client.chat.completions.create(model=os.getenv('OPENAI_MODEL','gpt-4o-mini'),messages=[
-            {'role':'system','content':instructions},{'role':'user','content':json.dumps(context,ensure_ascii=False)}],
-            temperature=0,response_format={'type':'json_object'})
-        return json.loads(reply.choices[0].message.content)
-    try: return agent(s,goal or '입력 조건에 맞는 좌석을 추천해 줘.',decide)
+        if time.monotonic()>deadline:
+            raise TimeoutError('AI 실행 시간 한도')
+        return gemini_action(client,model,instructions,context)
+    try:
+        return agent(s,goal or '입력 조건에 맞는 좌석을 추천해 줘.',decide)
+    except errors.APIError as e:
+        if e.code == 429:
+            return s.output('Gemini 무료 호출 한도에 도달했습니다. 잠시 후 다시 시도하거나 미리보기를 이용하세요.')
+        if e.code in (401,403):
+            return s.output('Gemini API 키 또는 프로젝트 사용 권한을 확인하세요.')
+        if e.code == 404:
+            return s.output('Gemini 모델 사용 가능 여부와 GEMINI_MODEL 설정을 확인하세요.')
+        return s.output('Gemini 호출 오류가 발생했습니다. 잠시 후 다시 시도하세요.')
+    except TimeoutError:
+        return s.output('AI 실행 시간 한도에 도달했습니다. 완료된 도구 결과만 표시합니다.')
     except Exception:
-        return s.output('모델 호출 또는 응답 처리에 실패했습니다. 키·모델·사용 한도를 확인하세요.')
+        return s.output('Gemini 모델 호출 또는 응답 처리에 실패했습니다. 키·모델·사용 한도를 확인하세요.')
+    finally:
+        client.close()
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
