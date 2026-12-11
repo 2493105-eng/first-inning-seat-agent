@@ -65,6 +65,21 @@ footer strong{letter-spacing:.06em;color:#254b39}
 .map-legend span{display:flex;align-items:center;gap:7px}.map-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #748a7d;flex:none}
 .map-status{font-size:14px;font-weight:650;margin:12px 0 0;padding:9px 11px;background:#e8efe6;border-radius:7px;overflow-wrap:anywhere}
 .seat-map small{display:block;margin-top:5px}
+
+.candidate-hint{font-size:12px;color:var(--muted);margin:0 0 10px}
+.candidate-list{display:grid;gap:10px}
+.candidate-card{margin:0;padding:15px;background:#fff;border:1px solid #dce3dc;min-width:0}
+.candidate-card.selected{background:#f1f7ee;border-color:#287651;box-shadow:inset 3px 0 #287651}
+.candidate-rank{font-size:12px;font-weight:800;color:#286044;margin:0 0 6px}
+.candidate-card strong{font-size:16px}
+.candidate-card .candidate-price{font-size:22px;margin:5px 0 7px}
+.candidate-feature{font-size:14px;font-weight:700;margin:6px 0 2px}
+.candidate-description{font-size:13px;color:var(--muted);line-height:1.65}
+.candidate-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.candidate-tags span{font-size:11px;font-weight:650;background:#eaf1e7;color:#214c38;border-radius:5px;padding:3px 7px}
+.candidate-card details{margin-top:10px;padding:8px 10px}
+.candidate-card .map-select{margin-top:10px;width:100%;min-height:40px}
+.map-select[aria-pressed="true"]{background:#dce9da;border-color:#79a185}
 </style></head><body>
 <header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>한빛야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
 <main>
@@ -110,7 +125,47 @@ function highlightZone(best=null){
   const selected=zones.find(z=>best&&z.dataset.section===best.section);
   zones.forEach(z=>z.classList.toggle('active',z===selected));
   const status=document.getElementById('map-status');
-  status.textContent=selected?best.section+'구역 '+best.block+' 블록 · '+best.row+'열 '+best.seats.join('·')+'번 추천':'좌석을 추천받으면 해당 구역이 표시됩니다.';
+  status.textContent=selected?best.section+'구역 '+best.block+' 블록 · '+best.row+'열 '+best.seats.join('·')+'번 추천 좌석 표시 중':'좌석을 추천받으면 해당 구역이 표시됩니다.';
+}
+function renderCandidates(parent,quotes,docs,people,highlight,add,won){
+  const eligible=quotes.filter(c=>c.eligible);
+  const top=eligible.slice(0,3);
+  if(!top.length)return false;
+  add(parent,'h3','추천 좌석 TOP '+top.length);
+  const hint=add(parent,'p','조건에 맞는 후보 '+eligible.length+'개 중 '+top.length+'개 · 서버 추천 순서(총가격 우선)');
+  hint.className='candidate-hint';
+  const group=add(parent,'div','');group.className='candidate-list';
+  const cards=[];
+  function select(index){
+    highlight(top[index]);
+    cards.forEach((item,i)=>{
+      item.card.classList.toggle('selected',i===index);
+      item.button.setAttribute('aria-pressed',String(i===index));
+      item.button.textContent=i===index?'배치도에 표시 중':'배치도에서 보기';
+    });
+  }
+  top.forEach((c,i)=>{
+    const card=add(group,'article','');card.className='candidate-card';
+    const rank=add(card,'div',i===0?'01 · 최우선 추천':String(i+1).padStart(2,'0')+' · 추천 후보');rank.className='candidate-rank';
+    add(card,'strong',c.section+'구역 · '+c.block+' 블록 · '+c.row+'열 '+c.seats.join('·')+'번');
+    const price=add(card,'p',won(c.total)+' · '+people+'명');price.className='candidate-price';
+    const ref=c.refs.find(r=>r.startsWith('구역별_관람_안내 § '+c.section+' '));
+    if(ref){
+      const label=ref.split(' § ')[1].slice(c.section.length).trim();
+      const desc=add(card,'div',label);desc.className='candidate-feature';
+      if(docs&&typeof docs[ref]==='string'){const detail=add(card,'div',docs[ref]);detail.className='candidate-description';}
+    }
+    const together=c.seats.length===1||c.seats.every((n,j)=>j===0||n===c.seats[j-1]+1);
+    const tags=add(card,'div','');tags.className='candidate-tags';
+    add(tags,'span',people===1?'1인 좌석':together?'연석':'같은 블록·열, 비연석');
+    add(tags,'span','예산 이내');
+    if(c.base>c.total)add(tags,'span','할인 '+won(c.base-c.total));
+    const source=add(card,'details','');add(source,'summary','추천 근거');add(source,'small',c.refs.join(' / '));
+    const button=add(card,'button','배치도에서 보기');button.type='button';button.className='secondary map-select';button.onclick=()=>select(i);
+    cards.push({card,button});
+  });
+  select(0);
+  return true;
 }
 form.onsubmit=async e=>{e.preventDefault();const mode=e.submitter.value;
 const d={mode};for(const id of ['people','students','budget'])d[id]=Number(document.getElementById(id).value);
@@ -118,7 +173,7 @@ for(const id of ['goal','preference'])d[id]=document.getElementById(id).value;d.
 highlightZone();out.textContent='확인 중…';const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
 try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await res.json();out.textContent='';if(x.error)throw Error(x.error);
 add(out,'small',mode==='agent'?'AI 에이전트':mode==='preview'?'좌석 데이터 미리보기':'권한 검사');add(out,'p',x.note);
-if(x.quotes!==null){const best=x.quotes.find(c=>c.eligible);if(best){highlightZone(best);const card=add(out,'article','');add(card,'strong',best.section+'구역 '+best.row+'열 '+best.seats.join('·')+'번');add(card,'p',won(best.total)+' · '+d.people+'명');add(card,'small',best.refs.join(' / '))}else{add(out,'article','현재 조건을 모두 만족하는 좌석이 없습니다.');const c=x.quotes.find(c=>c.match&&c.total>d.budget);if(c)add(out,'p','같은 관람 조건의 최저 총액은 '+won(c.total)+'입니다. 예산을 '+won(c.total-d.budget)+' 올리면 선택할 수 있어요.');}}
+if(x.quotes!==null){if(!renderCandidates(out,x.quotes,x.docs,d.people,highlightZone,add,won)){add(out,'article','현재 조건을 모두 만족하는 좌석이 없습니다.');const c=x.quotes.find(c=>c.match&&c.total>d.budget);if(c)add(out,'p','같은 관람 조건의 최저 총액은 '+won(c.total)+'입니다. 예산을 '+won(c.total-d.budget)+' 올리면 선택할 수 있어요.');}}
 if(x.chart.length){add(out,'h3','후보별 총가격');add(out,'small','전체 예산 '+won(d.budget));const max=Math.max(d.budget,...x.chart.map(c=>c.total),1);for(const c of x.chart){add(out,'p',c.label+' · '+won(c.total));const t=add(out,'div','');t.className='track';const b=add(t,'div','');b.className='bar';b.style.width=(100*c.total/max)+'%'}}
 for(const [title,val] of [['검색한 문서',x.docs],['도구 실행 기록',x.log]]){const det=add(out,'details','');add(det,'summary',title);add(det,'pre',JSON.stringify(val,null,2))}
 }catch(err){out.textContent=err.message}finally{buttons.forEach(b=>b.disabled=false)}}
