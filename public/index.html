@@ -80,6 +80,21 @@ footer strong{letter-spacing:.06em;color:#254b39}
 .candidate-card details{margin-top:10px;padding:8px 10px}
 .candidate-card .map-select{margin-top:10px;width:100%;min-height:40px}
 .map-select[aria-pressed="true"]{background:#dce9da;border-color:#79a185}
+
+.budget-summary{margin:12px 0;padding:11px 12px;background:#f5f8f3;border:1px solid #dce6d9;border-radius:10px}
+.budget-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.budget-line b{font-size:13px;color:#1b5d40;font-variant-numeric:tabular-nums}
+.budget-meter{height:9px;border-radius:99px;background:#dce7da;overflow:hidden;margin:8px 0}
+.budget-fill{height:100%;background:#287651;border-radius:99px}
+.budget-footer{margin-top:5px}
+.chart-key{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:10px}
+.price-chart-row{margin:12px 0}
+.price-chart-row .budget-line{margin-bottom:5px}
+.price-track{position:relative;overflow:visible}
+.price-track .bar{background:#43815d}
+.price-track .bar.over-budget{background:#bd713a}
+.budget-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:#203a31;transform:translateX(-50%);border-radius:2px}
+.budget-line .over-budget-text{color:#9d441e}
 </style></head><body>
 <header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>한빛야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
 <main>
@@ -127,7 +142,43 @@ function highlightZone(best=null){
   const status=document.getElementById('map-status');
   status.textContent=selected?best.section+'구역 '+best.block+' 블록 · '+best.row+'열 '+best.seats.join('·')+'번 추천 좌석 표시 중':'좌석을 추천받으면 해당 구역이 표시됩니다.';
 }
-function renderCandidates(parent,quotes,docs,people,highlight,add,won){
+function budgetInfo(total,budget){
+  const percent=budget>0?total/budget*100:null;
+  return {remaining:budget-total,percent,fill:percent===null?0:Math.max(0,Math.min(100,percent))};
+}
+function renderBudget(parent,total,budget,add,won){
+  const info=budgetInfo(total,budget);
+  const box=add(parent,'div','');box.className='budget-summary';
+  const header=add(box,'div','');header.className='budget-line';
+  add(header,'span','예산 사용률');
+  add(header,'b',info.percent===null?'예산 0원':info.percent.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%');
+  if(info.percent!==null){
+    const meter=add(box,'div','');meter.className='budget-meter';meter.setAttribute('role','meter');meter.setAttribute('aria-label','전체 예산 사용률');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow',String(info.fill));meter.setAttribute('aria-valuetext',info.percent.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%');
+    const fill=add(meter,'div','');fill.className='budget-fill';fill.style.width=info.fill+'%';
+  }
+  const footer=add(box,'div','');footer.className='budget-line budget-footer';
+  add(footer,'span','전체 예산 '+won(budget));
+  add(footer,'b',info.remaining<0?won(-info.remaining)+' 초과':info.remaining===0?'남은 예산 0원':won(info.remaining)+' 남음');
+}
+function renderPriceChart(parent,chart,budget,add,won){
+  if(!chart.length)return;
+  add(parent,'h3','후보별 총가격');
+  const key=add(parent,'div','');key.className='chart-key';
+  add(key,'span','전체 예산 '+won(budget));add(key,'span','│ 예산 기준선');
+  const max=Math.max(budget,...chart.map(c=>c.total),1);
+  for(const c of chart){
+    const row=add(parent,'div','');row.className='price-chart-row';
+    const label=add(row,'div','');label.className='budget-line';
+    add(label,'span',c.label+' · '+won(c.total));
+    const amount=c.total-budget;
+    const difference=add(label,'b',amount>0?won(amount)+' 초과':amount===0?'예산과 동일':won(-amount)+' 남음');
+    if(amount>0)difference.className='over-budget-text';
+    const track=add(row,'div','');track.className='track price-track';track.setAttribute('aria-hidden','true');
+    const bar=add(track,'div','');bar.className='bar'+(amount>0?' over-budget':'');bar.style.width=(100*c.total/max)+'%';
+    const line=add(track,'span','');line.className='budget-marker';line.style.left=(100*budget/max)+'%';
+  }
+}
+function renderCandidates(parent,quotes,docs,people,budget,highlight,add,won){
   const eligible=quotes.filter(c=>c.eligible);
   const top=eligible.slice(0,3);
   if(!top.length)return false;
@@ -149,6 +200,7 @@ function renderCandidates(parent,quotes,docs,people,highlight,add,won){
     const rank=add(card,'div',i===0?'01 · 최우선 추천':String(i+1).padStart(2,'0')+' · 추천 후보');rank.className='candidate-rank';
     add(card,'strong',c.section+'구역 · '+c.block+' 블록 · '+c.row+'열 '+c.seats.join('·')+'번');
     const price=add(card,'p',won(c.total)+' · '+people+'명');price.className='candidate-price';
+    renderBudget(card,c.total,budget,add,won);
     const ref=c.refs.find(r=>r.startsWith('구역별_관람_안내 § '+c.section+' '));
     if(ref){
       const label=ref.split(' § ')[1].slice(c.section.length).trim();
@@ -173,8 +225,8 @@ for(const id of ['goal','preference'])d[id]=document.getElementById(id).value;d.
 highlightZone();out.textContent='확인 중…';const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
 try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await res.json();out.textContent='';if(x.error)throw Error(x.error);
 add(out,'small',mode==='agent'?'AI 에이전트':mode==='preview'?'좌석 데이터 미리보기':'권한 검사');add(out,'p',x.note);
-if(x.quotes!==null){if(!renderCandidates(out,x.quotes,x.docs,d.people,highlightZone,add,won)){add(out,'article','현재 조건을 모두 만족하는 좌석이 없습니다.');const c=x.quotes.find(c=>c.match&&c.total>d.budget);if(c)add(out,'p','같은 관람 조건의 최저 총액은 '+won(c.total)+'입니다. 예산을 '+won(c.total-d.budget)+' 올리면 선택할 수 있어요.');}}
-if(x.chart.length){add(out,'h3','후보별 총가격');add(out,'small','전체 예산 '+won(d.budget));const max=Math.max(d.budget,...x.chart.map(c=>c.total),1);for(const c of x.chart){add(out,'p',c.label+' · '+won(c.total));const t=add(out,'div','');t.className='track';const b=add(t,'div','');b.className='bar';b.style.width=(100*c.total/max)+'%'}}
+if(x.quotes!==null){if(!renderCandidates(out,x.quotes,x.docs,d.people,d.budget,highlightZone,add,won)){add(out,'article','현재 조건을 모두 만족하는 좌석이 없습니다.');const c=x.quotes.find(c=>c.match&&c.total>d.budget);if(c)add(out,'p','같은 관람 조건의 최저 총액은 '+won(c.total)+'입니다. 예산을 '+won(c.total-d.budget)+' 올리면 선택할 수 있어요.');}}
+renderPriceChart(out,x.chart,d.budget,add,won);
 for(const [title,val] of [['검색한 문서',x.docs],['도구 실행 기록',x.log]]){const det=add(out,'details','');add(det,'summary',title);add(det,'pre',JSON.stringify(val,null,2))}
 }catch(err){out.textContent=err.message}finally{buttons.forEach(b=>b.disabled=false)}}
 </script></body></html>
