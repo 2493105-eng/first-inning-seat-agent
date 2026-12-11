@@ -95,13 +95,24 @@ footer strong{letter-spacing:.06em;color:#254b39}
 .price-track .bar.over-budget{background:#bd713a}
 .budget-marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:#203a31;transform:translateX(-50%);border-radius:2px}
 .budget-line .over-budget-text{color:#9d441e}
+
+.preset-panel{padding:13px;border:1px solid #dce6d9;background:#f5f8f3;border-radius:12px;margin-bottom:20px}
+.preset-panel h3{font-size:14px;line-height:1.4;margin:0 0 5px}
+.preset-panel p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+button.preset-button{min-width:0;min-height:65px;padding:9px;text-align:left;background:#fff;border-color:#d1ddd0;box-shadow:none;word-break:keep-all;overflow-wrap:anywhere}
+.preset-button strong{display:block;font-size:13px;line-height:1.4}
+.preset-button small{display:block;font-size:11px;font-weight:500;line-height:1.5;margin-top:3px}
+button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794f;box-shadow:inset 0 0 0 1px #38794f}
+#preset-status{margin:9px 0 0;line-height:1.5}
+@media(max-width:360px){.preset-grid{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>한빛야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
 <main>
 <div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR FIRST BALLGAME</p><h1>첫 직관,<br>어디 앉을까?</h1><p>친구와 함께하는 첫 야구 관람. 인원과 예산, 원하는 분위기에 맞는 좌석을 찾아보세요.</p><div class="hero-tags"><span>예산에 맞는 좌석</span><span>일행과 연석</span><span>학생 할인 확인</span></div></div>
 <svg class="hero-art" viewBox="0 0 320 260" aria-hidden="true"><path d="M160 230L15 85Q160 -55 305 85Z" fill="#83b88a" stroke="#d0e2ce" stroke-width="2"/><path d="M160 230L83 153L160 76L237 153Z" fill="#e2b97c"/><path d="M160 210L103 153L160 96L217 153Z" fill="#83b88a"/><path d="M160 230L15 85M160 230L305 85" stroke="#fff" fill="none" stroke-width="2"/><circle cx="160" cy="153" r="10" fill="#e2b97c"/><g fill="#fff"><rect x="155" y="225" width="10" height="10" transform="rotate(45 160 230)"/><rect x="78" y="148" width="10" height="10" transform="rotate(45 83 153)"/><rect x="155" y="71" width="10" height="10" transform="rotate(45 160 76)"/><rect x="232" y="148" width="10" height="10" transform="rotate(45 237 153)"/></g></svg>
 </div>
-<div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>함께 갈 사람과 예산을 설정해 주세요.</p></div></div><form id="form"><div class="row"><label>관람 인원<input id="people" type="number" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 서버에 API 키가 설정되어 있어야 합니다.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>좌석 위치와 추천 결과를 확인해 보세요.</p></div></div>
+<div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>함께 갈 사람과 예산을 설정해 주세요.</p></div></div><form id="form"><div class="preset-panel"><h3 id="preset-title">처음이라면 이렇게 물어보세요</h3><p>예시를 선택하면 관람 조건과 질문이 함께 입력됩니다.</p><div class="preset-grid" role="group" aria-labelledby="preset-title"><button type="button" class="secondary preset-button" data-preset="cheer" aria-pressed="false"><strong>친구와 신나는 응원</strong><small>2명 · 5만 원 · 연석</small></button><button type="button" class="secondary preset-button" data-preset="student" aria-pressed="false"><strong>학생 할인 받기</strong><small>학생 2명 · 3만 5천 원 · 비연석 허용</small></button><button type="button" class="secondary preset-button" data-preset="cheap" aria-pressed="false"><strong>가장 저렴하게 관람</strong><small>1명 · 2만 원 · 분위기 무관</small></button><button type="button" class="secondary preset-button" data-preset="view" aria-pressed="false"><strong>경기에 집중하기</strong><small>2명 · 6만 원 · 연석</small></button></div><p id="preset-status" role="status">원하는 예시를 선택하거나 아래 조건을 직접 입력하세요.</p></div><div class="row"><label>관람 인원<input id="people" type="number" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 서버에 API 키가 설정되어 있어야 합니다.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>좌석 위치와 추천 결과를 확인해 보세요.</p></div></div>
 <div class="seat-map">
   <h3>한빛야구장 좌석 배치도</h3>
   <small>가상 구역의 이해를 돕는 개념도 · 실제 좌석 위치나 축척이 아닙니다.</small>
@@ -135,6 +146,33 @@ footer strong{letter-spacing:.06em;color:#254b39}
 const form=document.querySelector('form'),out=document.querySelector('#out'),won=n=>n.toLocaleString('ko-KR')+'원';
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 
+const questionPresets=[{"id":"cheer","title":"친구와 신나는 응원","description":"2명 · 5만 원 · 연석","people":2,"students":0,"budget":50000,"preference":"응원","together":true,"goal":"친구랑 둘이 총 5만 원 안에서 응원단 가까이에 붙어 앉을 수 있는 좌석을 추천해 줘."},{"id":"student","title":"학생 할인 받기","description":"학생 2명 · 3만 5천 원 · 비연석 허용","people":2,"students":2,"budget":35000,"preference":"응원","together":false,"goal":"학생 두 명이 총 3만 5천 원 안에서 할인받을 수 있는 응원 좌석을 찾아 줘. 떨어져 앉아도 괜찮아."},{"id":"cheap","title":"가장 저렴하게 관람","description":"1명 · 2만 원 · 분위기 무관","people":1,"students":0,"budget":20000,"preference":"상관없음","together":false,"goal":"혼자 총 2만 원 안에서 관람할 수 있는 가장 저렴한 좌석을 추천해 줘. 분위기는 상관없어."},{"id":"view","title":"경기에 집중하기","description":"2명 · 6만 원 · 연석","people":2,"students":0,"budget":60000,"preference":"경기 관람","together":true,"goal":"두 명이 총 6만 원 안에서 붙어 앉아 경기 전체를 보기 좋은 좌석을 추천해 줘."}];
+function applyPreset(p,get){
+  for(const id of ['people','students','budget','preference','goal'])get(id).value=String(p[id]);
+  get('together').checked=p.together;
+}
+function setupPresets(form,presets,get){
+  const buttons=[...form.querySelectorAll('[data-preset]')];
+  const status=get('preset-status');
+  function mark(id){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===id)))}
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    const p=presets.find(item=>item.id===button.dataset.preset);
+    if(!p)return;
+    applyPreset(p,get);
+    mark(p.id);
+    status.textContent='관람 조건과 질문을 입력했어요. 좌석 미리보기 또는 AI에게 묻기를 눌러 주세요.';
+  }));
+  function clear(e){
+    if(!['people','students','budget','preference','goal','together'].includes(e.target.id))return;
+    if(buttons.some(b=>b.getAttribute('aria-pressed')==='true')){
+      mark(null);
+      status.textContent='관람 조건을 직접 수정했어요. 질문 내용도 조건과 일치하는지 확인해 주세요.';
+    }
+  }
+  form.addEventListener('input',clear);
+  form.addEventListener('change',clear);
+}
+setupPresets(form,questionPresets,id=>document.getElementById(id));
 function highlightZone(best=null){
   const zones=[...document.querySelectorAll('.seat-map .zone')];
   const selected=zones.find(z=>best&&z.dataset.section===best.section);
