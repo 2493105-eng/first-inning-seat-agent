@@ -2,6 +2,7 @@
 from pathlib import Path
 from functools import lru_cache
 import re
+from unicodedata import normalize
 import numpy as np
 import pandas as pd
 
@@ -26,9 +27,10 @@ def bigrams(text):
 def document_index():
     entries = []
     for path in sorted((ROOT / 'docs').glob('*.md')):
+        document_name = normalize('NFC', path.stem)
         for section in path.read_text(encoding='utf-8').split('\n## ')[1:]:
             title, body = section.strip().split('\n', 1)
-            hit = {'ref': path.stem + ' § ' + title, 'text': body}
+            hit = {'ref': document_name + ' § ' + title, 'text': body}
             entries.append((bigrams(title + ' ' + body), hit))
     return entries
 
