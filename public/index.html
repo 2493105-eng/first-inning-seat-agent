@@ -136,10 +136,32 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
 .alternative-quote{font-size:14px;font-weight:750;color:#164f3c;margin-top:5px}
 .alternative-changes{font-size:12px;line-height:1.65;color:#77501d;margin:5px 0 9px}
 .alternative-card button{width:100%;min-height:40px}
+
+.guide-jump{display:inline-flex;align-items:center;gap:5px;color:#f5dfb4;font-size:13px;font-weight:700;margin-top:18px;text-decoration:underline;text-underline-offset:4px}
+.guide-jump:focus-visible,.guide-back:focus-visible{outline:3px solid #a96b21;outline-offset:4px}
+.guide-section{margin-top:24px;scroll-margin-top:20px}
+.guide-section .panel-head{margin-bottom:17px}
+.guide-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.guide-zone{min-width:0;padding:15px;border:1px solid #dce3dc;border-radius:12px;background:#f8faf7}
+.guide-zone-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;font-weight:800;font-size:14px;color:#19372d}
+.guide-zone-mark.a{background:#f3c47d}.guide-zone-mark.b{background:#b9d3e6}.guide-zone-mark.c{background:#c9d2b4}
+.guide-zone h3{font-size:15px;line-height:1.45;margin:9px 0 4px;word-break:keep-all}
+.guide-zone p{font-size:13px;color:var(--muted);margin:0}
+.guide-subtitle{font-size:15px;margin:20px 0 8px}
+.guide-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.guide-faq details{margin:0;background:#f7f9f5;min-width:0}
+.guide-faq details p{font-size:13px;margin:9px 0 0}
+.guide-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.guide-prep{padding:14px;background:#f7f5ee;border:1px solid #e7e1d2;border-radius:12px}
+.guide-prep ul{margin:0;padding-left:20px;font-size:13px}
+.guide-prep li+li{margin-top:5px}
+.guide-prep p{font-size:12px;color:#685b43;margin:9px 0 0}
+.guide-back{display:inline-flex;margin-top:16px;color:#164f3c;font-size:13px;font-weight:750;text-underline-offset:3px}
+@media(max-width:620px){.guide-zones,.guide-faq{grid-template-columns:minmax(0,1fr)}.guide-zone{padding:12px}}
 </style></head><body>
 <header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>한빛야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
 <main>
-<div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR FIRST BALLGAME</p><h1>첫 직관,<br>어디 앉을까?</h1><p>친구와 함께하는 첫 야구 관람. 인원과 예산, 원하는 분위기에 맞는 좌석을 찾아보세요.</p><div class="hero-tags"><span>예산에 맞는 좌석</span><span>일행과 연석</span><span>학생 할인 확인</span></div></div>
+<div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR FIRST BALLGAME</p><h1>첫 직관,<br>어디 앉을까?</h1><p>친구와 함께하는 첫 야구 관람. 인원과 예산, 원하는 분위기에 맞는 좌석을 찾아보세요.</p><div class="hero-tags"><span>예산에 맞는 좌석</span><span>일행과 연석</span><span>학생 할인 확인</span></div><a class="guide-jump" href="#beginner-guide">첫 직관 가이드 보기 ↓</a></div>
 <svg class="hero-art" viewBox="0 0 320 260" aria-hidden="true"><path d="M160 230L15 85Q160 -55 305 85Z" fill="#83b88a" stroke="#d0e2ce" stroke-width="2"/><path d="M160 230L83 153L160 76L237 153Z" fill="#e2b97c"/><path d="M160 210L103 153L160 96L217 153Z" fill="#83b88a"/><path d="M160 230L15 85M160 230L305 85" stroke="#fff" fill="none" stroke-width="2"/><circle cx="160" cy="153" r="10" fill="#e2b97c"/><g fill="#fff"><rect x="155" y="225" width="10" height="10" transform="rotate(45 160 230)"/><rect x="78" y="148" width="10" height="10" transform="rotate(45 83 153)"/><rect x="155" y="71" width="10" height="10" transform="rotate(45 160 76)"/><rect x="232" y="148" width="10" height="10" transform="rotate(45 237 153)"/></g></svg>
 </div>
 <div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>함께 갈 사람과 예산을 설정해 주세요.</p></div></div><form id="form"><div class="preset-panel"><h3 id="preset-title">처음이라면 이렇게 물어보세요</h3><p>예시를 선택하면 관람 조건과 질문이 함께 입력됩니다.</p><div class="preset-grid" role="group" aria-labelledby="preset-title"><button type="button" class="secondary preset-button" data-preset="cheer" aria-pressed="false"><strong>친구와 신나는 응원</strong><small>2명 · 5만 원 · 연석</small></button><button type="button" class="secondary preset-button" data-preset="student" aria-pressed="false"><strong>학생 할인 받기</strong><small>학생 2명 · 3만 5천 원 · 비연석 허용</small></button><button type="button" class="secondary preset-button" data-preset="cheap" aria-pressed="false"><strong>가장 저렴하게 관람</strong><small>1명 · 2만 원 · 분위기 무관</small></button><button type="button" class="secondary preset-button" data-preset="view" aria-pressed="false"><strong>경기에 집중하기</strong><small>2명 · 6만 원 · 연석</small></button></div><p id="preset-status" role="status">원하는 예시를 선택하거나 아래 조건을 직접 입력하세요.</p></div><div class="row"><label>관람 인원<input id="people" type="number" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 서버에 API 키가 설정되어 있어야 합니다.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>좌석 위치와 추천 결과를 확인해 보세요.</p></div></div>
@@ -171,7 +193,30 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
     <span><i style="background:#126548"></i>추천 구역</span>
   </div>
   <p class="map-status" id="map-status" aria-live="polite">좌석을 추천받으면 해당 구역이 표시됩니다.</p>
-</div><div id="out" aria-live="polite"><div class="empty-state"><span class="empty-icon" aria-hidden="true">?</span><div><strong>아직 추천 결과가 없어요.</strong><p>관람 조건을 입력하고 좌석 미리보기 또는 AI에게 묻기를 눌러 보세요.</p></div></div></div></section></div><footer><strong>FIRST INNING</strong><span>교육용 가상 경기 · 실제 예매와 연결되지 않습니다.<br>AI 답변에는 오류가 있을 수 있습니다.</span></footer></main>
+</div><div id="out" aria-live="polite"><div class="empty-state"><span class="empty-icon" aria-hidden="true">?</span><div><strong>아직 추천 결과가 없어요.</strong><p>관람 조건을 입력하고 좌석 미리보기 또는 AI에게 묻기를 눌러 보세요.</p></div></div></div></section></div>
+<section class="guide-section" id="beginner-guide" aria-labelledby="guide-title">
+  <div class="panel-head"><span class="step-index" aria-hidden="true">03</span><div><h2 id="guide-title">첫 직관 가이드</h2><p>야구장을 처음 방문하는 분들을 위한 좌석 선택과 관람 준비 안내</p></div></div>
+  <div class="guide-zones">
+    <div class="guide-zone"><span class="guide-zone-mark a">A</span><h3>응원단상 바로 앞</h3><p>응원가를 부르고 단체 응원에 참여하고 싶다면 A구역을 살펴보세요.</p></div>
+    <div class="guide-zone"><span class="guide-zone-mark b">B</span><h3>응원단상 옆</h3><p>응원단을 가까이서 볼 수 있고, 이 가상 구장에서 학생 할인이 적용되는 구역입니다.</p></div>
+    <div class="guide-zone"><span class="guide-zone-mark c">C</span><h3>중앙 관람석</h3><p>응원보다 경기에 집중하고 경기장 전체를 보고 싶다면 C구역을 살펴보세요.</p></div>
+  </div>
+  <h3 class="guide-subtitle">처음 알아두면 좋은 좌석 용어와 요금</h3>
+  <div class="guide-faq">
+    <details><summary>구역, 블록, 열, 번호는 무엇인가요?</summary><p>구역은 좌석의 큰 분류, 블록은 그 안의 좌석 묶음, 열은 좌석 줄, 번호는 그 줄에서의 좌석 번호입니다. 예를 들어 A1 블록 3열 5번은 A구역의 A1 블록에 있는 3열 5번 좌석입니다.</p></details>
+    <details><summary>연석과 비연석의 차이는?</summary><p>이 서비스에서 연석은 같은 블록·열의 연속된 번호를 뜻합니다. 예를 들어 5번과 6번은 연석이지만 1번과 3번은 비연석입니다. 연석 조건을 해제해도 같은 블록·열 안에서만 좌석을 찾습니다.</p></details>
+    <details><summary>학생 할인은 어떻게 적용되나요?</summary><p>가상 한빛야구장에서는 B구역의 학생 본인 좌석 한 장당 2,000원을 할인합니다. A구역과 C구역은 제외되며, 학생이 아닌 일행은 일반 요금을 적용합니다.</p></details>
+    <details><summary>전체 예산에는 무엇이 포함되나요?</summary><p>입력하는 예산은 일행 전체의 입장권 예산입니다. 가상 경기의 예매 수수료는 0원이며, 교통비나 식비는 이 계산에 포함하지 않습니다.</p></details>
+  </div>
+  <p class="guide-note">가상 구장 안내 출처: 구역별_관람_안내 · 요금과_할인 · 서비스 명세(SPEC.md). 추천 가능 여부와 가격은 조회 시점의 가상 좌석 데이터로 계산합니다.</p>
+  <h3 class="guide-subtitle">실제 야구장에 갈 때 참고할 준비 팁</h3>
+  <div class="guide-prep">
+    <ul><li>경기 시작 시각과 입장 방법, 티켓의 구역·열·번호를 미리 확인하세요.</li><li>날씨에 맞는 옷과 모자 등을 준비하고, 음식물·가방 반입 규정을 확인하세요.</li><li>관람 중에는 타구에 주의하고 통로를 막거나 다른 관람객의 시야를 가리지 않도록 해 주세요.</li></ul>
+    <p>일반적인 관람 팁입니다. 실제 입장·할인·반입 규정은 각 구단과 경기장의 공식 안내를 확인하세요. 이 교육용 웹앱은 실제 예매를 지원하지 않습니다.</p>
+  </div>
+  <a class="guide-back" href="#conditions-title">관람 조건 입력으로 돌아가기 ↑</a>
+</section>
+<footer><strong>FIRST INNING</strong><span>교육용 가상 경기 · 실제 예매와 연결되지 않습니다.<br>AI 답변에는 오류가 있을 수 있습니다.</span></footer></main>
 <script>
 const form=document.querySelector('form'),out=document.querySelector('#out'),won=n=>n.toLocaleString('ko-KR')+'원';
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
