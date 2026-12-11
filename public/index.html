@@ -1,6 +1,60 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>첫 직관 · 한빛야구장</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>첫 직관 · 한빛야구장</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#173c34;font:16px/1.6 system-ui,sans-serif}header{background:#103e33;color:white;padding:24px max(5vw,calc((100vw - 1000px)/2));border-bottom:5px solid #eaa454}header strong{font:700 22px Georgia,serif;letter-spacing:.03em}main{max-width:1040px;margin:auto;padding:30px 20px}h1{font-size:clamp(30px,5vw,52px);letter-spacing:-.065em;margin:0}h2{font-size:21px;margin:0 0 15px}p{margin:6px 0 16px}.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}section{background:#fff;border:1px solid #d0d7cc;border-radius:15px;padding:22px}label{display:block;font-weight:650;font-size:14px;margin:9px 0}input,textarea,select{font:inherit;border:1px solid #aabbb1;border-radius:7px;padding:9px;width:100%;color:inherit;background:white}input[type=checkbox]{width:auto}.row{display:flex;gap:12px}.row label{flex:1}button{border:0;border-radius:7px;font:inherit;font-weight:650;padding:10px 13px;cursor:pointer;background:#12563f;color:white;margin:4px 3px 2px 0}button.secondary{background:#e9eee7;color:#183e32}button:disabled{opacity:.5}small,summary{color:#4d635a}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}article{border-left:4px solid #c67936;padding:10px 15px;background:#faf6e9;margin:12px 0}.bar{height:12px;background:#d9914d;border-radius:3px}.track{background:#eef1eb}details{margin:13px 0}footer{margin-top:20px;color:#52655b;font-size:13px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+/* Visual system: keep the recommendation engine and all form fields unchanged. */
+:root{color-scheme:light;--ink:#19372d;--muted:#52685f;--green:#164f3c;--line:#dce3dc;--paper:#f3f5f0;--gold:#e5b66d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:#103b2e;color:#fff;border-bottom:1px solid #34604d;padding:0 24px}
+.topbar{max-width:1120px;margin:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#f4e6c9;color:#184734;font:800 19px/1 Georgia,serif}
+.brand strong{display:block;font:700 21px/1.15 Georgia,serif;letter-spacing:.055em}.brand small{display:block;color:#d3e3d5;font-size:12px;margin-top:3px}
+.demo-label{font-size:12px;border:1px solid #648676;border-radius:99px;padding:5px 11px;color:#f0f5ed;white-space:nowrap}
+main{max-width:1168px;margin:auto;padding:30px 24px 24px}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#164c39;color:#fff;border-radius:24px;padding:36px 38px 30px;margin-bottom:24px;border:1px solid #235d47}
+.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;color:#f4cb8e;margin:0 0 10px}
+h1{font-size:clamp(30px,4.6vw,49px);line-height:1.23;letter-spacing:-.055em;margin:0;word-break:keep-all}
+.hero p:not(.eyebrow){color:#e2eee3;max-width:530px;margin:13px 0 20px;font-size:15px;word-break:keep-all}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px}.hero-tags span{border:1px solid #6b9280;background:#1d5943;border-radius:99px;padding:5px 11px;font-size:12px;color:#f0f5ed}
+.hero-art{position:absolute;z-index:-1;right:-15px;bottom:-45px;width:330px;height:auto;opacity:.36;pointer-events:none}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;align-items:start}
+section{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 24px #143b2710}
+.panel-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:21px}
+.step-index{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:10px;background:#e6efe6;color:#164f3c;font-size:13px;font-weight:800;letter-spacing:.03em}
+h2{font-size:21px;line-height:1.35;letter-spacing:-.035em;margin:0 0 4px}
+.panel-head p{font-size:13px;color:var(--muted);margin:0;word-break:keep-all}
+p{margin:6px 0 16px;overflow-wrap:anywhere}label{display:block;font-weight:650;font-size:14px;margin:0 0 16px;min-width:0}
+input,textarea,select{display:block;margin-top:6px;font:inherit;line-height:1.5;border:1px solid #b9c9be;border-radius:10px;padding:11px 12px;width:100%;min-width:0;color:var(--ink);background:#fff}
+textarea{min-height:94px;resize:vertical}textarea::placeholder{color:#6b7d73}
+input:focus,textarea:focus,select:focus{outline:2px solid #377a58;outline-offset:2px}
+.row{display:flex;gap:12px}.row label{flex:1}
+.toggle-field{display:flex;align-items:center;gap:10px;padding:12px;background:#f4f7f2;border:1px solid #e0e7df;border-radius:10px}
+input[type=checkbox]{display:inline-block;width:19px;height:19px;flex:none;margin:0;accent-color:#18563e}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 8px}
+button{border:1px solid transparent;border-radius:10px;font:inherit;font-size:14px;font-weight:750;padding:12px 13px;min-height:45px;cursor:pointer;background:#164f3c;color:#fff;transition:background .15s,box-shadow .15s}
+button.secondary{background:#edf3eb;border-color:#d4dfd2;color:#204c38}
+button:not(:disabled):hover{background:#0f3d2c;box-shadow:0 3px 9px #163c3020}
+button.secondary:not(:disabled):hover{background:#dce9da}
+button:focus-visible,summary:focus-visible{outline:3px solid #a96b21;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}
+.form-hint{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 16px}
+small,summary{color:var(--muted)}summary{cursor:pointer;font-weight:650;font-size:13px}
+details{margin:12px 0 0;padding:12px;background:#f7f9f5;border:1px solid #e0e7df;border-radius:9px}
+details button{margin-top:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:260px;overflow:auto;margin-bottom:0}
+article{border:1px solid #d6e4d5;border-left:4px solid #287651;border-radius:12px;padding:15px;background:#f1f7ee;margin:14px 0}
+article strong{display:block;font-size:19px;line-height:1.4;letter-spacing:-.025em}
+article p{font-size:24px;font-weight:800;color:#164f3c;letter-spacing:-.04em;margin:5px 0}
+article small{overflow-wrap:anywhere}
+.track{height:13px;background:#e8eee6;border-radius:99px;overflow:hidden}.bar{height:100%;background:#b68039;border-radius:99px}
+#out{font-size:14px;overflow-wrap:anywhere}#out h3{font-size:16px;margin:18px 0 7px}
+.empty-state{display:flex;align-items:flex-start;gap:12px;padding:15px;border-radius:12px;background:#f2f6f0;color:var(--muted);border:1px dashed #c7d5c7}
+.empty-icon{width:33px;height:33px;flex:none;display:grid;place-items:center;border:1px solid #c6d7c6;border-radius:50%;font-weight:800;color:#256647}
+.empty-state strong{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+.empty-state p{margin:0;font-size:13px}
+footer{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;flex-wrap:wrap;margin:22px 0 0;padding:18px 0;border-top:1px solid #d3dfd3;color:#53685d;font-size:12px}
+footer strong{letter-spacing:.06em;color:#254b39}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.hero{padding:28px 24px}.hero-art{right:-90px;opacity:.18}.topbar{min-height:65px}main{padding:18px 14px}section{padding:20px}}
+@media(max-width:390px){header{padding:0 14px}.brand{gap:8px}.brand strong{font-size:17px}.brand-mark{width:34px;height:34px}.demo-label{font-size:10px;padding:4px 8px}.actions{grid-template-columns:1fr}.row{gap:8px}section{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
 .seat-map{margin:0 0 20px;padding:14px;background:#f7f8f3;border:1px solid #d6e0d4;border-radius:12px}
 .seat-map h3{margin:0;font-size:17px}.seat-map svg{display:block;width:100%;height:auto;max-height:280px;margin:8px auto}
@@ -11,7 +65,13 @@
 .map-legend span{display:flex;align-items:center;gap:7px}.map-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #748a7d;flex:none}
 .map-status{font-size:14px;font-weight:650;margin:12px 0 0;padding:9px 11px;background:#e8efe6;border-radius:7px;overflow-wrap:anywhere}
 .seat-map small{display:block;margin-top:5px}
-</style><header><strong>FIRST INNING</strong>　/　한빛야구장</header><main><h1>첫 직관, 어디 앉을까?</h1><p>함께 가는 인원과 예산에 맞춰 가상 경기의 빈 좌석을 찾아보세요.</p><div class="grid"><section><h2>관람 조건</h2><form id="form"><div class="row"><label>관람 인원<input id="people" type="number" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><button value="agent">AI에게 묻기</button><button class="secondary" value="preview">좌석 미리보기</button><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-live="polite"><h2>좌석 안내</h2>
+</style></head><body>
+<header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>한빛야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
+<main>
+<div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR FIRST BALLGAME</p><h1>첫 직관,<br>어디 앉을까?</h1><p>친구와 함께하는 첫 야구 관람. 인원과 예산, 원하는 분위기에 맞는 좌석을 찾아보세요.</p><div class="hero-tags"><span>예산에 맞는 좌석</span><span>일행과 연석</span><span>학생 할인 확인</span></div></div>
+<svg class="hero-art" viewBox="0 0 320 260" aria-hidden="true"><path d="M160 230L15 85Q160 -55 305 85Z" fill="#83b88a" stroke="#d0e2ce" stroke-width="2"/><path d="M160 230L83 153L160 76L237 153Z" fill="#e2b97c"/><path d="M160 210L103 153L160 96L217 153Z" fill="#83b88a"/><path d="M160 230L15 85M160 230L305 85" stroke="#fff" fill="none" stroke-width="2"/><circle cx="160" cy="153" r="10" fill="#e2b97c"/><g fill="#fff"><rect x="155" y="225" width="10" height="10" transform="rotate(45 160 230)"/><rect x="78" y="148" width="10" height="10" transform="rotate(45 83 153)"/><rect x="155" y="71" width="10" height="10" transform="rotate(45 160 76)"/><rect x="232" y="148" width="10" height="10" transform="rotate(45 237 153)"/></g></svg>
+</div>
+<div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>함께 갈 사람과 예산을 설정해 주세요.</p></div></div><form id="form"><div class="row"><label>관람 인원<input id="people" type="number" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 서버에 API 키가 설정되어 있어야 합니다.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>좌석 위치와 추천 결과를 확인해 보세요.</p></div></div>
 <div class="seat-map">
   <h3>한빛야구장 좌석 배치도</h3>
   <small>가상 구역의 이해를 돕는 개념도 · 실제 좌석 위치나 축척이 아닙니다.</small>
@@ -39,8 +99,8 @@
     <span><i style="background:#c9d2b4"></i>C구역 · 중앙 관람석</span>
     <span><i style="background:#126548"></i>추천 구역</span>
   </div>
-  <p class="map-status" id="map-status">좌석을 추천받으면 해당 구역이 표시됩니다.</p>
-</div><div id="out">조건을 입력한 뒤 좌석을 찾아보세요. 미리보기는 API 키 없이 실행됩니다.</div></section></div><footer>교육용 가상 경기 · 실제 예매와 연결되지 않습니다. AI 답변에는 오류가 있을 수 있습니다.</footer></main>
+  <p class="map-status" id="map-status" aria-live="polite">좌석을 추천받으면 해당 구역이 표시됩니다.</p>
+</div><div id="out" aria-live="polite"><div class="empty-state"><span class="empty-icon" aria-hidden="true">?</span><div><strong>아직 추천 결과가 없어요.</strong><p>관람 조건을 입력하고 좌석 미리보기 또는 AI에게 묻기를 눌러 보세요.</p></div></div></div></section></div><footer><strong>FIRST INNING</strong><span>교육용 가상 경기 · 실제 예매와 연결되지 않습니다.<br>AI 답변에는 오류가 있을 수 있습니다.</span></footer></main>
 <script>
 const form=document.querySelector('form'),out=document.querySelector('#out'),won=n=>n.toLocaleString('ko-KR')+'원';
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
@@ -62,4 +122,4 @@ if(x.quotes!==null){const best=x.quotes.find(c=>c.eligible);if(best){highlightZo
 if(x.chart.length){add(out,'h3','후보별 총가격');add(out,'small','전체 예산 '+won(d.budget));const max=Math.max(d.budget,...x.chart.map(c=>c.total),1);for(const c of x.chart){add(out,'p',c.label+' · '+won(c.total));const t=add(out,'div','');t.className='track';const b=add(t,'div','');b.className='bar';b.style.width=(100*c.total/max)+'%'}}
 for(const [title,val] of [['검색한 문서',x.docs],['도구 실행 기록',x.log]]){const det=add(out,'details','');add(det,'summary',title);add(det,'pre',JSON.stringify(val,null,2))}
 }catch(err){out.textContent=err.message}finally{buttons.forEach(b=>b.disabled=false)}}
-</script></html>
+</script></body></html>
