@@ -2,26 +2,51 @@ import json
 import time
 import os
 import sys
+import re
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from engine import Session, TOOLS, agent, preview
 
-def gemini_action(client, model, instructions, context):
-    from google.genai import types
-    reply = client.models.generate_content(
-        model=model,
-        contents=json.dumps(context, ensure_ascii=False),
-        config=types.GenerateContentConfig(
-            system_instruction=instructions,
-            response_mime_type='application/json',
-            temperature=0,
-            max_output_tokens=1024,
-            thinking_config=types.ThinkingConfig(thinking_level='minimal'),
-        ),
-    )
-    result = json.loads(reply.text or '')
+class GeminiHTTPError(Exception):
+    def __init__(self, code, payload):
+        super().__init__(f'Gemini HTTP {code}')
+        self.code = code
+        self.response_json = payload
+        root = payload.get('error', payload) if isinstance(payload, dict) else {}
+        self.message = root.get('message', '') if isinstance(root, dict) else ''
+
+def gemini_action(key, model, instructions, context, timeout=8):
+    # Match the successful local REST test: explicit host, API version and key header.
+    if not re.fullmatch(r'[A-Za-z0-9._-]+', model):
+        raise ValueError('Gemini 모델 이름 형식 오류')
+    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+    body = {
+        'systemInstruction': {'parts': [{'text': instructions}]},
+        'contents': [{'role': 'user', 'parts': [{'text': json.dumps(context, ensure_ascii=False)}]}],
+        'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0,
+                             'maxOutputTokens': 2048},
+    }
+    req = Request(url, data=json.dumps(body, ensure_ascii=False).encode('utf-8'),
+                  headers={'x-goog-api-key': key, 'Content-Type': 'application/json'},
+                  method='POST')
+    try:
+        with urlopen(req, timeout=timeout) as response:
+            payload = json.load(response)
+    except HTTPError as err:
+        try:
+            payload = json.loads(err.read(65536))
+        except (ValueError, UnicodeError):
+            payload = {}
+        finally:
+            err.close()
+        raise GeminiHTTPError(err.code, payload) from None
+    candidates = payload.get('candidates', [])
+    parts = candidates[0].get('content', {}).get('parts', []) if candidates else []
+    result = json.loads(''.join(p.get('text', '') for p in parts if not p.get('thought')))
     if not isinstance(result, dict):
         raise ValueError('모델 응답 형식 오류')
     return result
@@ -70,11 +95,7 @@ def respond(data):
     key = os.getenv('GEMINI_API_KEY','').strip()
     if not key:
         raise ValueError('AI 모드는 서버에 GEMINI_API_KEY 설정이 필요합니다. 좌석 미리보기는 바로 이용할 수 있어요.')
-    from google import genai
-    from google.genai import types
-    from google.genai import errors
-    model = os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite')
-    client = genai.Client(api_key=key, vertexai=False, http_options=types.HttpOptions(timeout=8000,retry_options=types.HttpRetryOptions(attempts=1)))
+    model = os.getenv('GEMINI_MODEL','gemini-3.5-flash-lite').strip()
     deadline=time.monotonic()+45
     instructions="""가상 한빛야구장 읽기 전용 좌석 안내원. 한국어로 답한다. 목표와 도구 관찰에 따라 다음 행동 하나를 JSON으로 반환한다.
 형식 {"tool":"도구 이름","args":{}} 또는 {"tool":"finish","summary":"근거에 맞는 짧은 설명"}.
@@ -85,25 +106,24 @@ def respond(data):
 도구 정의: """+json.dumps(TOOLS,ensure_ascii=False)
     def decide(target,history):
         context=dict(goal=target,form={k:data[k] for k in ('people','students','budget','preference','together')},history=history)
-        if time.monotonic()>deadline:
+        remaining = deadline-time.monotonic()
+        if remaining<=0:
             raise TimeoutError('AI 실행 시간 한도')
-        return gemini_action(client,model,instructions,context)
+        return gemini_action(key,model,instructions,context,timeout=min(8,remaining))
     try:
         return agent(s,goal or '입력 조건에 맞는 좌석을 추천해 줘.',decide)
-    except errors.APIError as e:
+    except GeminiHTTPError as e:
         if e.code == 429:
             return s.output('Gemini 무료 호출 한도에 도달했습니다. 잠시 후 다시 시도하거나 미리보기를 이용하세요.')
         if e.code in (401,403):
             return s.output(auth_diagnostic(e))
         if e.code == 404:
             return s.output('Gemini 모델 사용 가능 여부와 GEMINI_MODEL 설정을 확인하세요.')
-        return s.output('Gemini 호출 오류가 발생했습니다. 잠시 후 다시 시도하세요.')
-    except TimeoutError:
+        return s.output(f'Gemini HTTP {e.code}: 호출 오류가 발생했습니다.')
+    except (TimeoutError, URLError):
         return s.output('AI 실행 시간 한도에 도달했습니다. 완료된 도구 결과만 표시합니다.')
     except Exception:
         return s.output('Gemini 모델 호출 또는 응답 처리에 실패했습니다. 키·모델·사용 한도를 확인하세요.')
-    finally:
-        client.close()
 
 class handler(BaseHTTPRequestHandler):
     def do_POST(self):
