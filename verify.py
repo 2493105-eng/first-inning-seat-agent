@@ -1,6 +1,8 @@
 """python verify.py — 고정된 기대값과 계산 결과를 비교한다."""
 from api.recommend import respond
 from engine import Session,agent,search
+from unittest.mock import patch
+import os
 
 BASE=dict(mode='preview',people=2,students=0,budget=50000,together=True,preference='응원')
 def best(**changes):
@@ -8,6 +10,12 @@ def best(**changes):
     return next(((c['section'],c['seats'],c['total']) for c in result['quotes'] if c['eligible']),None)
 def run():
     cases=[
+        ('혼자 최저가',best(people=1,students=0,budget=20000,preference='상관없음',together=False),('B',[1],18000)),
+        ('학생 한 명만 할인',best(students=1,budget=35000,together=False),('B',[1,3],34000)),
+        ('예산 0원',best(budget=0),None),
+        ('응원석 예산 경계',best(budget=44000),('A',[5,6],44000)),
+        ('연석 완화 후 대안',best(budget=40000,together=False),('B',[1,3],36000)),
+        ('세 명 비연석도 없음',best(people=3,together=False),None),
         ('응원 연석',best(),('A',[5,6],44000)),
         ('예산 4만원 연석',best(budget=40000),None),
         ('학생 두 명 분산 허용',best(students=2,together=False),('B',[1,3],32000)),
@@ -27,4 +35,19 @@ def run():
     for label,actual,expected in cases:
         assert actual==expected,(label,actual,expected)
         print('PASS',label,actual)
+    for changes in ({'students':3},{'people':0},{'budget':-1},{'together':'true'}):
+        try:
+            respond(BASE|changes)
+        except ValueError:
+            print('PASS 잘못된 입력 차단',changes)
+        else:
+            raise AssertionError(changes)
+    with patch.dict(os.environ,{'OPENAI_API_KEY':''}):
+        try:
+            respond(BASE|{'mode':'agent'})
+        except ValueError as e:
+            assert 'OPENAI_API_KEY' in str(e)
+            print('PASS API 키 미설정 안내')
+        else:
+            raise AssertionError('키 미설정 검증 실패')
 if __name__=='__main__':run()
