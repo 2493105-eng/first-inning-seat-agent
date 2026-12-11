@@ -276,6 +276,7 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
 <footer><strong>FIRST INNING</strong><span>교육용 가상 경기 · 실제 예매와 연결되지 않습니다.<br>AI 답변에는 오류가 있을 수 있습니다.</span></footer></main>
 <script>
 const form=document.querySelector('form'),out=document.querySelector('#out'),won=n=>n.toLocaleString('ko-KR')+'원';
+let requestInFlight=false,hasResult=false;
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 
 const questionPresets=[{"id":"cheer","title":"친구와 신나는 응원","description":"2명 · 5만 원 · 연석","people":2,"students":0,"budget":50000,"preference":"응원","together":true,"goal":"친구랑 둘이 총 5만 원 안에서 응원단 가까이에 붙어 앉을 수 있는 좌석을 추천해 줘."},{"id":"student","title":"학생 할인 받기","description":"학생 2명 · 3만 5천 원 · 비연석 허용","people":2,"students":2,"budget":35000,"preference":"응원","together":false,"goal":"학생 두 명이 총 3만 5천 원 안에서 할인받을 수 있는 응원 좌석을 찾아 줘. 떨어져 앉아도 괜찮아."},{"id":"cheap","title":"가장 저렴하게 관람","description":"1명 · 2만 원 · 분위기 무관","people":1,"students":0,"budget":20000,"preference":"상관없음","together":false,"goal":"혼자 총 2만 원 안에서 관람할 수 있는 가장 저렴한 좌석을 추천해 줘. 분위기는 상관없어."},{"id":"view","title":"경기에 집중하기","description":"2명 · 6만 원 · 연석","people":2,"students":0,"budget":60000,"preference":"경기 관람","together":true,"goal":"두 명이 총 6만 원 안에서 붙어 앉아 경기 전체를 보기 좋은 좌석을 추천해 줘."}];
@@ -291,6 +292,7 @@ function setupPresets(form,presets,get){
     const p=presets.find(item=>item.id===button.dataset.preset);
     if(!p)return;
     applyPreset(p,get);
+    invalidateResults();
     mark(p.id);
     status.textContent='관람 조건과 질문을 입력했어요. 좌석 미리보기 또는 AI에게 묻기를 눌러 주세요.';
   }));
@@ -305,6 +307,14 @@ function setupPresets(form,presets,get){
   form.addEventListener('change',clear);
 }
 setupPresets(form,questionPresets,id=>document.getElementById(id));
+function invalidateResults(){
+  if(requestInFlight||!hasResult)return;
+  hasResult=false;
+  highlightZone();
+  out.textContent='관람 조건 또는 질문이 변경되었어요. 최신 조건으로 다시 좌석을 조회해 주세요.';
+}
+form.addEventListener('input',invalidateResults);
+form.addEventListener('change',invalidateResults);
 function moveOnMobile(target,mobile,reduced,focus=false){
   if(!mobile||!target)return false;
   if(focus)target.focus({preventScroll:true});
@@ -526,11 +536,23 @@ async function renderAlternatives(panel,d,baseQuotes,add,won,fetcher,onApply){
     renderAlternativeCards(panel,chooseAlternatives(base,relaxed,d),d,add,won,onApply,partial);
   }catch(err){status.textContent='대안 조회 실패: '+err.message;}
 }
-form.onsubmit=async e=>{e.preventDefault();const mode=e.submitter.value;
+form.onsubmit=async e=>{e.preventDefault();if(requestInFlight)return;const mode=e.submitter?.value||'preview';
 const d={mode};for(const id of ['people','students','budget'])d[id]=Number(document.getElementById(id).value);
 for(const id of ['goal','preference'])d[id]=document.getElementById(id).value;d.together=document.querySelector('#together').checked;
-highlightZone();out.textContent='확인 중…';out.setAttribute('aria-busy','true');mobileJump('out',true);const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
-try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await res.json();out.textContent='';if(x.error)throw Error(x.error);
+if(d.students>d.people){
+  const input=document.getElementById('students');
+  input.setCustomValidity('학생 수는 관람 인원보다 많을 수 없습니다.');
+  input.reportValidity();input.setCustomValidity('');return;
+}
+requestInFlight=true;hasResult=false;
+const controls=[...form.querySelectorAll('button,input,select,textarea')].map(el=>({el,disabled:el.disabled}));
+controls.forEach(({el})=>el.disabled=true);
+highlightZone();out.textContent='확인 중…';out.setAttribute('aria-busy','true');mobileJump('out',true);
+try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let x;
+try{x=await res.json()}catch{throw Error('서버 응답을 읽을 수 없습니다. 잠시 후 다시 시도해 주세요.');}
+if(!res.ok||x.error)throw Error(x.error||'서버 요청에 실패했습니다.');
+if(!Array.isArray(x.log)||!Array.isArray(x.chart)||(x.quotes!==null&&!Array.isArray(x.quotes)))throw Error('서버 응답 형식을 확인해 주세요.');
+out.textContent='';
 add(out,'small',mode==='agent'?'AI 에이전트':mode==='preview'?'좌석 데이터 미리보기':'권한 검사');add(out,'p',x.note);
 let alternativePanel=null;
 if(x.quotes!==null&&!renderCandidates(out,x.quotes,x.docs,d.people,d.budget,highlightZone,add,won)){
@@ -541,6 +563,7 @@ if(x.quotes!==null&&!renderCandidates(out,x.quotes,x.docs,d.people,d.budget,high
   }
 }
 const onApply=changes=>{
+  if(requestInFlight||!alternativePanel?.isConnected)return;
   applyAlternative(d,changes,id=>document.getElementById(id));
   document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));
   document.getElementById('preset-status').textContent='대안 조건을 적용하고 기존 AI 질문을 초기화했어요.';
@@ -557,6 +580,6 @@ if(alternativePanel){
     b.onclick=async()=>{b.disabled=true;prompt.textContent='별도 미리보기 계산 결과입니다.';await renderAlternatives(alternativePanel,d,null,add,won,fetch,onApply);};
   }
 }
-}catch(err){out.textContent=err.message}finally{out.removeAttribute('aria-busy');buttons.forEach(b=>b.disabled=false)}}
+}catch(err){out.textContent=err.message}finally{requestInFlight=false;hasResult=true;out.removeAttribute('aria-busy');controls.forEach(({el,disabled})=>el.disabled=disabled)}}
 
 </script></body></html>
