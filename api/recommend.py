@@ -26,6 +26,37 @@ def gemini_action(client, model, instructions, context):
         raise ValueError('모델 응답 형식 오류')
     return result
 
+def auth_diagnostic(error):
+    """Return safe labels only; never expose upstream messages or credentials."""
+    code = error.code
+    payload = getattr(error, 'response_json', None)
+    root = payload.get('error', payload) if isinstance(payload, dict) else {}
+    details = root.get('details', []) if isinstance(root, dict) else []
+    allowed = {
+        'API_KEY_INVALID': 'API 키가 유효하지 않습니다.',
+        'ACCESS_TOKEN_TYPE_UNSUPPORTED': 'Google에서 인증 키를 승인하지 않았습니다. 키 복사 상태와 프로젝트의 인증 설정을 확인하세요.',
+        'API_KEY_SERVICE_BLOCKED': '이 키의 Gemini API 사용이 제한되어 있습니다.',
+        'API_KEY_HTTP_REFERRER_BLOCKED': 'API 키의 웹사이트 제한으로 서버 요청이 차단되었습니다.',
+        'API_KEY_IP_ADDRESS_BLOCKED': 'API 키의 IP 제한으로 서버 요청이 차단되었습니다.',
+        'SERVICE_DISABLED': 'Google 프로젝트에서 Gemini API가 비활성화되어 있습니다.',
+        'CONSUMER_INVALID': 'Google 프로젝트 또는 사용자 인증 설정을 확인하세요.',
+        'ACCESS_DENIED': 'Google 프로젝트의 접근 권한이 거절되었습니다.',
+        'CREDENTIALS_MISSING': 'Google이 요청의 인증 정보를 인정하지 않았습니다.',
+    }
+    for detail in details if isinstance(details, list) else []:
+        if isinstance(detail, dict):
+            reason = detail.get('reason')
+            if isinstance(reason, str) and reason in allowed:
+                return f'Gemini {code} ({reason}): {allowed[reason]}'
+    message = str(getattr(error, 'message', '')).lower()
+    if 'your project has been denied access' in message:
+        return f'Gemini {code}: Google이 프로젝트의 API 접근을 거절했습니다.'
+    if 'api key not valid' in message or 'api key is invalid' in message:
+        return f'Gemini {code}: Google에서 API 키를 유효하지 않은 것으로 판단했습니다.'
+    if code == 401:
+        return 'Gemini 401 (UNAUTHENTICATED): API 인증 실패. 키의 유효성과 복사 상태를 확인하세요.'
+    return 'Gemini 403 (PERMISSION_DENIED): API 사용 권한 거절. Google 프로젝트 및 키 사용 제한을 확인하세요.'
+
 def respond(data):
     s=Session(data)
     mode=data['mode']
@@ -63,7 +94,7 @@ def respond(data):
         if e.code == 429:
             return s.output('Gemini 무료 호출 한도에 도달했습니다. 잠시 후 다시 시도하거나 미리보기를 이용하세요.')
         if e.code in (401,403):
-            return s.output('Gemini API 키 또는 프로젝트 사용 권한을 확인하세요.')
+            return s.output(auth_diagnostic(e))
         if e.code == 404:
             return s.output('Gemini 모델 사용 가능 여부와 GEMINI_MODEL 설정을 확인하세요.')
         return s.output('Gemini 호출 오류가 발생했습니다. 잠시 후 다시 시도하세요.')
