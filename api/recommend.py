@@ -1,5 +1,4 @@
 import json
-import hmac
 import time
 import os
 import sys
@@ -40,12 +39,6 @@ def respond(data):
     key = os.getenv('GEMINI_API_KEY','').strip()
     if not key:
         raise ValueError('AI 모드는 서버에 GEMINI_API_KEY 설정이 필요합니다. 좌석 미리보기는 바로 이용할 수 있어요.')
-    access = os.getenv('AI_DEMO_CODE','')
-    if os.getenv('VERCEL') and len(access)<12:
-        raise ValueError('공개 AI 모드를 사용하려면 서버에 12자 이상의 AI_DEMO_CODE를 설정하세요.')
-    supplied = data.get('demo_code','')
-    if access and (not isinstance(supplied,str) or len(supplied)>128 or not hmac.compare_digest(supplied.encode('utf-8'), access.encode('utf-8'))):
-        raise ValueError('AI 시연용 접속 코드가 일치하지 않습니다.')
     from google import genai
     from google.genai import types
     from google.genai import errors
