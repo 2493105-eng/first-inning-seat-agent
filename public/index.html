@@ -127,6 +127,15 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
 .execution-step.blocked .execution-number,.execution-step.error .execution-number{background:#fae9dd;color:#9b431c}
 .execution-step.blocked .execution-state,.execution-step.error .execution-state{color:#9b431c}
 .execution-step.unknown .execution-state{color:#52685f}
+
+.alternative-panel{margin:15px 0;padding:14px;border:1px solid #ded8c6;border-radius:12px;background:#fbf8ef}
+#out .alternative-panel h3{margin:0 0 6px}
+.alternative-panel>p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.alternative-card{margin:9px 0;background:#fff;border:1px solid #e2dbc9;border-left:3px solid #b68039;padding:12px}
+.alternative-card strong{font-size:15px}
+.alternative-quote{font-size:14px;font-weight:750;color:#164f3c;margin-top:5px}
+.alternative-changes{font-size:12px;line-height:1.65;color:#77501d;margin:5px 0 9px}
+.alternative-card button{width:100%;min-height:40px}
 </style></head><body>
 <header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>한빛야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
 <main>
@@ -324,15 +333,119 @@ function renderExecution(parent,log,mode,add,won){
     const detail=add(body,'details','');add(detail,'summary','호출 입력 및 결과');add(detail,'pre',JSON.stringify(entries[i],null,2));
   });
 }
+function chooseAlternatives(original,relaxed,d){
+  const cheapest=qs=>[...qs].sort((a,b)=>a.total-b.total)[0];
+  const base=Array.isArray(original)?original:[];
+  const loose=Array.isArray(relaxed)?relaxed:[];
+  const result=[];
+  function option(label,quote,changes){
+    if(quote)result.push({label,quote,changes});
+  }
+  const more=cheapest(base.filter(c=>c.match&&c.total>d.budget&&c.total<=1000000));
+  option('예산만 늘리기',more,more?{budget:more.total}:{});
+  if(d.preference!=='상관없음'){
+    option('관람 분위기 변경',cheapest(base.filter(c=>!c.match&&c.total<=d.budget)),{preference:'상관없음'});
+  }
+  if(d.together&&d.people>1){
+    option('연석 조건 완화',cheapest(loose.filter(c=>c.match&&c.total<=d.budget)),{together:false});
+  }
+  if(result.length===0){
+    const combined=[];
+    if(d.preference!=='상관없음'){
+      const c=cheapest(base.filter(c=>!c.match&&c.total>d.budget&&c.total<=1000000));
+      if(c)combined.push({label:'분위기 변경 + 예산 조정',quote:c,changes:{preference:'상관없음',budget:c.total}});
+    }
+    if(d.together&&d.people>1){
+      const c=cheapest(loose.filter(c=>c.match&&c.total>d.budget&&c.total<=1000000));
+      if(c)combined.push({label:'연석 완화 + 예산 조정',quote:c,changes:{together:false,budget:c.total}});
+      if(d.preference!=='상관없음'){
+        const b=cheapest(loose.filter(c=>!c.match&&c.total<=d.budget));
+        if(b)combined.push({label:'연석 완화 + 분위기 변경',quote:b,changes:{together:false,preference:'상관없음'}});
+      }
+    }
+    result.push(...combined);
+  }
+  return result.slice(0,3);
+}
+async function fetchPreviewConditions(d,fetcher){
+  const res=await fetcher('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,mode:'preview',goal:''})});
+  const x=await res.json();
+  if(!res.ok||x.error||!Array.isArray(x.quotes))throw Error(x.error||'대안 좌석 계산에 실패했습니다.');
+  return x.quotes;
+}
+function applyAlternative(d,changes,get){
+  const next={...d,...changes,goal:''};
+  for(const id of ['people','students','budget','preference','goal'])get(id).value=String(next[id]);
+  get('together').checked=next.together;
+}
+function renderAlternativeCards(panel,options,d,add,won,onApply,partial){
+  if(!options.length){
+    add(panel,'p',partial?'일부 대안 계산에 실패했습니다. 연석 조건을 직접 바꾸고 미리보기를 다시 실행해 주세요.':'확인한 조건 조정 범위에서도 가능한 좌석을 찾지 못했습니다. 현재 데이터에서는 인원 또는 예산 등 다른 조건의 조정이 필요할 수 있어요.');
+    return;
+  }
+  if(partial)add(panel,'p','일부 대안은 조회하지 못했습니다. 아래는 계산에 성공한 결과입니다.');
+  for(const o of options){
+    const c=o.quote;
+    const card=add(panel,'article','');card.className='alternative-card';
+    add(card,'strong',o.label);
+    const line=add(card,'div',c.section+'구역 · '+c.block+' 블록 · '+c.row+'열 '+c.seats.join('·')+'번 · '+won(c.total));line.className='alternative-quote';
+    const changes=[];
+    if('budget' in o.changes)changes.push('전체 예산 '+won(d.budget)+' → '+won(o.changes.budget)+' (+'+won(o.changes.budget-d.budget)+')');
+    if('preference' in o.changes)changes.push('분위기: '+d.preference+' → '+o.changes.preference);
+    if('together' in o.changes)changes.push('연석 필수 → 같은 블록·열 내 비연석 허용');
+    const desc=add(card,'div',changes.join(' / '));desc.className='alternative-changes';
+    const button=add(card,'button','조건 적용하고 미리보기');button.type='button';button.className='secondary';button.onclick=()=>onApply(o.changes);
+  }
+}
+async function renderAlternatives(panel,d,baseQuotes,add,won,fetcher,onApply){
+  const status=add(panel,'p','변경 가능한 조건을 확인 중…');
+  try{
+    const base=Array.isArray(baseQuotes)?baseQuotes:await fetchPreviewConditions(d,fetcher);
+    if(base.some(c=>c.eligible)){
+      status.textContent='현재 입력 조건의 미리보기에서는 가능한 좌석이 확인됩니다. 좌석 미리보기를 실행해 주세요.';
+      const b=add(panel,'button','현재 조건으로 미리보기');b.type='button';b.className='secondary';b.onclick=()=>onApply({});
+      return;
+    }
+    let relaxed=[],partial=false;
+    if(d.together&&d.people>1){
+      try{relaxed=await fetchPreviewConditions({...d,together:false},fetcher);}
+      catch(err){partial=true;}
+    }
+    status.textContent='인원과 학생 수는 유지합니다. 아래 금액은 가상 좌석 데이터의 별도 미리보기 계산이며, 조건은 버튼을 눌러야 변경됩니다. 적용 시 기존 AI 질문은 초기화됩니다.';
+    renderAlternativeCards(panel,chooseAlternatives(base,relaxed,d),d,add,won,onApply,partial);
+  }catch(err){status.textContent='대안 조회 실패: '+err.message;}
+}
 form.onsubmit=async e=>{e.preventDefault();const mode=e.submitter.value;
 const d={mode};for(const id of ['people','students','budget'])d[id]=Number(document.getElementById(id).value);
 for(const id of ['goal','preference'])d[id]=document.getElementById(id).value;d.together=document.querySelector('#together').checked;
 highlightZone();out.textContent='확인 중…';const buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
 try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const x=await res.json();out.textContent='';if(x.error)throw Error(x.error);
 add(out,'small',mode==='agent'?'AI 에이전트':mode==='preview'?'좌석 데이터 미리보기':'권한 검사');add(out,'p',x.note);
-if(x.quotes!==null){if(!renderCandidates(out,x.quotes,x.docs,d.people,d.budget,highlightZone,add,won)){add(out,'article','현재 조건을 모두 만족하는 좌석이 없습니다.');const c=x.quotes.find(c=>c.match&&c.total>d.budget);if(c)add(out,'p','같은 관람 조건의 최저 총액은 '+won(c.total)+'입니다. 예산을 '+won(c.total-d.budget)+' 올리면 선택할 수 있어요.');}}
+let alternativePanel=null;
+if(x.quotes!==null&&!renderCandidates(out,x.quotes,x.docs,d.people,d.budget,highlightZone,add,won)){
+  add(out,'article','현재 조회 결과에서 조건을 모두 만족하는 좌석이 없습니다.');
+  if(mode==='preview'||mode==='agent'){
+    alternativePanel=add(out,'div','');alternativePanel.className='alternative-panel';
+    add(alternativePanel,'h3','조건을 바꾸면 가능한 대안');
+  }
+}
+const onApply=changes=>{
+  applyAlternative(d,changes,id=>document.getElementById(id));
+  document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.getElementById('preset-status').textContent='대안 조건을 적용하고 기존 AI 질문을 초기화했어요.';
+  form.requestSubmit(form.querySelector('button[value="preview"]'));
+};
 renderPriceChart(out,x.chart,d.budget,add,won);
 renderExecution(out,x.log,mode,add,won);
 for(const [title,val] of [['검색한 문서',x.docs],['전체 도구 실행 기록 (JSON)',x.log]]){const det=add(out,'details','');add(det,'summary',title);add(det,'pre',JSON.stringify(val,null,2))}
+if(alternativePanel){
+  if(mode==='preview')await renderAlternatives(alternativePanel,d,x.quotes,add,won,fetch,onApply);
+  else{
+    const prompt=add(alternativePanel,'p','AI의 응답과 별도로 현재 입력 조건에서 가능한 대안을 미리보기 데이터로 확인할 수 있습니다.');
+    const b=add(alternativePanel,'button','대안 좌석 확인 (미리보기)');b.type='button';b.className='secondary';
+    b.onclick=async()=>{b.disabled=true;prompt.textContent='별도 미리보기 계산 결과입니다.';await renderAlternatives(alternativePanel,d,null,add,won,fetch,onApply);};
+  }
+}
 }catch(err){out.textContent=err.message}finally{buttons.forEach(b=>b.disabled=false)}}
+
 </script></body></html>
