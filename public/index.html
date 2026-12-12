@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>첫 직관 · 잠실야구장 (1루·3루·외야)</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>첫 직관 · 잠실야구장 (1루·3루·중앙·외야)</title>
 <style>
 /* Visual system: keep the recommendation engine and all form fields unchanged. */
 :root{color-scheme:light;--ink:#19372d;--muted:#52685f;--green:#164f3c;--line:#dce3dc;--paper:#f3f5f0;--gold:#e5b66d}
@@ -72,7 +72,8 @@ footer strong{letter-spacing:.06em;color:#254b39}
 .candidate-card.selected{background:#f1f7ee;border-color:#287651;box-shadow:inset 3px 0 #287651}
 .candidate-rank{font-size:12px;font-weight:800;color:#286044;margin:0 0 6px}
 .candidate-card strong{font-size:16px}
-.candidate-card .candidate-price{font-size:22px;margin:5px 0 7px}
+.candidate-card .candidate-price{font-size:22px;margin:5px 0 3px}
+.candidate-subprice{font-size:12px;color:var(--muted);margin:0 0 7px;font-weight:600}
 .candidate-feature{font-size:14px;font-weight:700;margin:6px 0 2px}
 .candidate-description{font-size:13px;color:var(--muted);line-height:1.65}
 .candidate-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -214,21 +215,21 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
   .mobile-nav a{font-size:12px}
 }
 </style></head><body>
-<header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>잠실야구장 · 1루·3루·외야 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
+<header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>잠실야구장 · 1루·3루·중앙·외야 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
 <main>
-<div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR FIRST BALLGAME</p><h1>첫 직관,<br>어디 앉을까?</h1><p>가족·친구와 함께하는 첫 야구 관람. 1루·3루·외야 좌석과 예산, 학생·장애인·노약자 할인에 맞는 좌석을 찾아보세요.</p><div class="hero-tags"><span>1루·3루·외야 조회</span><span>예산에 맞는 좌석</span><span>일행과 연석</span><span>학생·장애인·노약자 할인</span></div><a class="guide-jump" href="#beginner-guide">첫 직관 가이드 보기 ↓</a></div>
+<div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR FIRST BALLGAME</p><h1>첫 직관,<br>어디 앉을까?</h1><p>첫 야구 관람을 위한 좌석 안내. 1루·3루·중앙석·외야 좌석과 1인 기준 예산, 학생·장애인·노약자 할인에 맞는 좌석을 찾아보세요.</p><div class="hero-tags"><span>1루·3루·중앙·외야</span><span>1인 기준 예산</span><span>일행과 연석</span><span>장애인·노약자 우대</span></div><a class="guide-jump" href="#beginner-guide">첫 직관 가이드 보기 ↓</a></div>
 <svg class="hero-art" viewBox="0 0 320 260" aria-hidden="true"><path d="M160 230L15 85Q160 -55 305 85Z" fill="#83b88a" stroke="#d0e2ce" stroke-width="2"/><path d="M160 230L83 153L160 76L237 153Z" fill="#e2b97c"/><path d="M160 210L103 153L160 96L217 153Z" fill="#83b88a"/><path d="M160 230L15 85M160 230L305 85" stroke="#fff" fill="none" stroke-width="2"/><circle cx="160" cy="153" r="10" fill="#e2b97c"/><g fill="#fff"><rect x="155" y="225" width="10" height="10" transform="rotate(45 160 230)"/><rect x="78" y="148" width="10" height="10" transform="rotate(45 83 153)"/><rect x="155" y="71" width="10" height="10" transform="rotate(45 160 76)"/><rect x="232" y="148" width="10" height="10" transform="rotate(45 237 153)"/></g></svg>
 </div>
 <nav class="mobile-nav" aria-label="모바일 빠른 이동"><a href="#conditions-title">관람 조건</a><a href="#results-title">좌석 안내</a><a href="#beginner-guide">직관 가이드</a></nav>
-<div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>함께 갈 사람과 예산, 할인 대상(학생·장애인·노약자)을 설정해 주세요.</p></div></div><form id="form"><div class="preset-panel"><h3 id="preset-title">처음이라면 이렇게 물어보세요</h3><p>예시를 선택하면 관람 조건과 질문이 함께 입력됩니다.</p><div class="preset-grid" role="group" aria-labelledby="preset-title"><button type="button" class="secondary preset-button" data-preset="cheer" aria-pressed="false"><strong>친구와 신나는 응원</strong><small>2명 · 5만 원 · 1루·3루 연석</small></button><button type="button" class="secondary preset-button" data-preset="student" aria-pressed="false"><strong>학생 할인 받기</strong><small>학생 2명 · 3만 5천 원 · 비연석 허용</small></button><button type="button" class="secondary preset-button" data-preset="welfare" aria-pressed="false"><strong>장애인·노약자 우대</strong><small>2명(우대 1명) · 3만 5천 원 · 연석</small></button><button type="button" class="secondary preset-button" data-preset="view" aria-pressed="false"><strong>경기에 집중하기</strong><small>2명 · 6만 원 · 연석</small></button></div><p id="preset-status" role="status">원하는 예시를 선택하거나 아래 조건을 직접 입력하세요.</p></div><div class="row"><label>관람 인원<input id="people" type="number" inputmode="numeric" step="1" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label></div><div class="row"><label>그중 장애인 수<input id="disabled" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label><label>그중 노약자 수<input id="seniors" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" inputmode="numeric" step="1" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 잠실야구장 1루(C·D구역), 3루(A·B구역), 외야(F구역) 중 학생·장애인·노약자 할인이 적용되는 자리를 추천해 줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 Gemini 무료 사용 한도 내에서 제공됩니다. 질문에는 개인정보를 넣지 마세요.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>1루·3루·외야 좌석 위치와 추천 결과를 확인해 보세요.</p></div></div>
+<div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>인원, 1인 기준 예산, 할인 대상(장애인·노약자 우대 &gt; 학생 할인)을 입력하세요.</p></div></div><form id="form"><div class="preset-panel"><h3 id="preset-title">처음이라면 이렇게 물어보세요</h3><p>예시를 선택하면 관람 조건과 질문이 함께 입력됩니다. (모든 가격은 1인 기준)</p><div class="preset-grid" role="group" aria-labelledby="preset-title"><button type="button" class="secondary preset-button" data-preset="cheer" aria-pressed="false"><strong>친구와 신나는 응원</strong><small>1인 2만 5천 원 · 2명 · 1루·3루 연석</small></button><button type="button" class="secondary preset-button" data-preset="student" aria-pressed="false"><strong>학생 할인 받기</strong><small>1인 1만 8천 원 · 학생 1명 · 비연석</small></button><button type="button" class="secondary preset-button" data-preset="welfare" aria-pressed="false"><strong>장애인·노약자 우대</strong><small>1인 1만 5천 원 · 가장 큰 할인 · 연석</small></button><button type="button" class="secondary preset-button" data-preset="outfield" aria-pressed="false"><strong>외야석 예매·추천</strong><small>1인 1만 5천 원 · F구역 외야 · 연석</small></button></div><p id="preset-status" role="status">원하는 예시를 선택하거나 아래 조건을 직접 입력하세요.</p></div><div class="row"><label>관람 인원<input id="people" type="number" inputmode="numeric" step="1" min="1" max="6" value="1" required></label><label>그중 학생 수<input id="students" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label></div><div class="row"><label>그중 장애인 수<input id="disabled" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label><label>그중 노약자 수<input id="seniors" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label></div><label>1인 기준 예산 (원)<input id="budget" type="number" inputmode="numeric" step="1" min="0" max="1000000" value="25000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>중앙석·경기 관람</option><option>외야</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 1인 예산 2만 5천 원 안에서 잠실야구장 1루(C·D구역), 3루(A·B구역), 중앙석(E구역), 외야(F구역) 중 추천해 줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 Gemini 무료 사용 한도 내에서 제공됩니다. 질문에는 개인정보를 넣지 마세요.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>1루·3루·중앙석·외야 좌석 위치와 1인 기준 추천 결과를 확인해 보세요.</p></div></div>
 <a class="mobile-back" href="#conditions-title">관람 조건 다시 수정 ↑</a>
 <div class="seat-map" id="seat-map" tabindex="-1">
-  <h3>잠실야구장 좌석 배치도 (1루·3루·외야)</h3>
-  <small>잠실야구장 3루(A·B구역), 1루(C·D구역), 중앙(E구역), 외야(F구역) 및 양쪽 응원단상 개념도입니다.</small>
-  <svg viewBox="0 0 340 245" role="img" aria-labelledby="map-title map-desc">
-    <title id="map-title">잠실야구장 1루·3루·외야 좌석 및 양쪽 응원단상 개념도</title>
-    <desc id="map-desc">3루 쪽에는 A·B구역과 응원단상, 1루 쪽에는 C·D구역과 응원단상, 중앙 하단에는 E구역, 상단에는 F구역(외야)이 배치되어 있습니다.</desc>
-    <rect x="0" y="0" width="340" height="245" rx="12" fill="#e9efe3"/>
+  <h3>잠실야구장 좌석 배치도 (1루·3루·중앙석·외야)</h3>
+  <small>잠실야구장 3루(A·B구역), 1루(C·D구역), 중앙석(E구역), 외야(F구역) 및 양쪽 응원단상 개념도입니다.</small>
+  <svg viewBox="0 0 340 250" role="img" aria-labelledby="map-title map-desc">
+    <title id="map-title">잠실야구장 1루·3루·중앙석·외야 좌석 및 양쪽 응원단상 개념도</title>
+    <desc id="map-desc">3루 쪽에는 A·B구역과 응원단상, 1루 쪽에는 C·D구역과 응원단상, 중앙 하단에는 E구역(중앙석), 상단에는 F구역(외야)이 반듯하게 배치되어 있습니다.</desc>
+    <rect x="0" y="0" width="340" height="250" rx="12" fill="#e9efe3"/>
     <path d="M170 197L45 79Q170 -45 295 79Z" fill="#82b38a" stroke="#477d59" stroke-width="2"/>
     <!-- 외야 구역 (F구역) -->
     <g class="zone" data-section="F"><path d="M52 72Q170 -38 288 72L265 92Q170 2 75 92Z" fill="#a7d3b4"/><text x="170" y="34">F구역 · 외야</text></g>
@@ -243,47 +244,47 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
     <!-- 1루 쪽 구역 (D구역: 응원단상 옆, C구역: 응원단상 앞) -->
     <g class="zone" data-section="D"><path d="M332 62L301 83L249 135L276 153L332 96Z" fill="#b9d3e6"/><text x="296" y="110">D구역</text></g>
     <g class="zone" data-section="C"><path d="M274 156L245 137L189 193L218 215Z" fill="#f3c47d"/><text x="231" y="180">C구역</text></g>
-    <!-- 중앙 관람석 (E구역) -->
-    <g class="zone" data-section="E"><path d="M130 218Q170 183 210 218L224 234Q170 247 116 234Z" fill="#c9d2b4"/><text x="170" y="230">E구역</text></g>
-    <!-- 3루 쪽 응원단상 -->
-    <path d="M74 126L87 137" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
-    <text x="28" y="168" font-size="9.5" font-weight="700" fill="#684522">응원단상(3루)</text>
-    <path d="M56 158L78 134" stroke="#c92a2a" stroke-width="1.2" stroke-dasharray="3 2"/>
-    <!-- 1루 쪽 응원단상 -->
-    <path d="M266 126L253 137" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
-    <text x="312" y="168" font-size="9.5" font-weight="700" fill="#684522" text-anchor="end">응원단상(1루)</text>
-    <path d="M284 158L262 134" stroke="#c92a2a" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <!-- 중앙석 (E구역) -->
+    <g class="zone" data-section="E"><path d="M130 218Q170 183 210 218L224 234Q170 247 116 234Z" fill="#c9d2b4"/><text x="170" y="229">E구역 · 중앙석</text></g>
+    <!-- 3루 쪽 응원단상 (수평 막대 + 수직 지시선으로 반듯하게 정렬) -->
+    <line x1="72" y1="131" x2="88" y2="131" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
+    <line x1="80" y1="134" x2="80" y2="155" stroke="#c92a2a" stroke-width="1.3"/>
+    <text x="80" y="165" font-size="9.5" font-weight="700" fill="#684522" text-anchor="middle">응원단상(3루)</text>
+    <!-- 1루 쪽 응원단상 (수평 막대 + 수직 지시선으로 반듯하게 정렬) -->
+    <line x1="252" y1="131" x2="268" y2="131" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
+    <line x1="260" y1="134" x2="260" y2="155" stroke="#c92a2a" stroke-width="1.3"/>
+    <text x="260" y="165" font-size="9.5" font-weight="700" fill="#684522" text-anchor="middle">응원단상(1루)</text>
   </svg>
   <div class="map-legend">
     <span><i style="background:#f3c47d"></i>A구역 · 3루 응원단상 앞</span>
     <span><i style="background:#f3c47d"></i>C구역 · 1루 응원단상 앞</span>
     <span><i style="background:#b9d3e6"></i>B구역 · 3루 응원단상 옆</span>
     <span><i style="background:#b9d3e6"></i>D구역 · 1루 응원단상 옆</span>
-    <span><i style="background:#c9d2b4"></i>E구역 · 중앙 관람석</span>
+    <span><i style="background:#c9d2b4"></i>E구역 · 중앙석</span>
     <span><i style="background:#a7d3b4"></i>F구역 · 외야석</span>
     <span><i style="background:#126548"></i>추천 구역</span>
   </div>
   <p class="map-status" id="map-status" aria-live="polite">좌석을 추천받으면 해당 구역이 표시됩니다.</p>
-</div><div id="out" aria-live="polite" tabindex="-1"><div class="empty-state"><span class="empty-icon" aria-hidden="true">?</span><div><strong>아직 추천 결과가 없어요.</strong><p>1루·3루·외야 관람 조건과 할인 인원을 입력하고 좌석 미리보기 또는 AI에게 묻기를 눌러 보세요.</p></div></div></div></section></div>
+</div><div id="out" aria-live="polite" tabindex="-1"><div class="empty-state"><span class="empty-icon" aria-hidden="true">?</span><div><strong>아직 추천 결과가 없어요.</strong><p>1루·3루·중앙석·외야 조건과 1인 기준 예산을 입력하고 좌석 미리보기 또는 AI에게 묻기를 눌러 보세요.</p></div></div></div></section></div>
 <section class="guide-section" id="beginner-guide" aria-labelledby="guide-title">
-  <div class="panel-head"><span class="step-index" aria-hidden="true">03</span><div><h2 id="guide-title">첫 직관 가이드</h2><p>잠실야구장 1루·3루·외야 방문을 위한 좌석 선택과 할인·관람 준비 안내</p></div></div>
+  <div class="panel-head"><span class="step-index" aria-hidden="true">03</span><div><h2 id="guide-title">첫 직관 가이드</h2><p>잠실야구장 1루·3루·중앙석·외야 방문을 위한 좌석 선택과 할인·관람 준비 안내</p></div></div>
   <div class="guide-zones">
     <div class="guide-zone"><span class="guide-zone-mark a">A·C</span><h3>응원단상 바로 앞 (3루 A / 1루 C)</h3><p>응원가를 부르고 단체 응원에 참여하고 싶다면 3루 A구역이나 1루 C구역을 살펴보세요.</p></div>
-    <div class="guide-zone"><span class="guide-zone-mark b">B·D</span><h3>응원단상 옆 (3루 B / 1루 D)</h3><p>응원단을 가까이서 볼 수 있고, 가상 구장 안내 기준 학생·장애인·노약자 우대 할인이 적용되는 구역입니다.</p></div>
-    <div class="guide-zone"><span class="guide-zone-mark e">E</span><h3>중앙 관람석 (E구역)</h3><p>응원보다 경기에 집중하고 경기장 전체를 보고 싶다면 중앙 E구역을 살펴보세요.</p></div>
-    <div class="guide-zone"><span class="guide-zone-mark f">F</span><h3>외야석 (F구역)</h3><p>홈런볼 기대감과 탁 트인 외야 분위기를 즐기고 싶다면 F구역을 살펴보세요.</p></div>
+    <div class="guide-zone"><span class="guide-zone-mark b">B·D</span><h3>응원단상 옆 (3루 B / 1루 D)</h3><p>응원단을 가까이서 볼 수 있고, 우대·학생 할인이 적용되는 구역입니다.</p></div>
+    <div class="guide-zone"><span class="guide-zone-mark e">E</span><h3>중앙석 (E구역)</h3><p>포수·마운드·내야 전체를 균형 있게 보고 싶다면 중앙석 E구역을 살펴보세요.</p></div>
+    <div class="guide-zone"><span class="guide-zone-mark f">F</span><h3>외야석 (F구역)</h3><p>홈런볼 기대감과 탁 트인 외야 분위기를 즐기고 싶다면 외야 F구역을 살펴보세요.</p></div>
   </div>
-  <h3 class="guide-subtitle">처음 알아두면 좋은 좌석 용어와 요금</h3>
+  <h3 class="guide-subtitle">처음 알아두면 좋은 좌석 용어와 요금 (1인 기준)</h3>
   <div class="guide-faq">
-    <details><summary>구역, 블록, 열, 번호는 무엇인가요?</summary><p>구역은 좌석의 큰 분류, 블록은 그 안의 좌석 묶음, 열은 좌석 줄, 번호는 그 줄에서의 좌석 번호입니다. 예를 들어 A1 블록 3열 5번은 A구역의 A1 블록에 있는 3열 5번 좌석입니다.</p></details>
-    <details><summary>연석과 비연석의 차이는?</summary><p>이 서비스에서 연석은 같은 블록·열의 연속된 번호를 뜻합니다. 예를 들어 5번과 6번은 연석이지만 1번과 3번은 비연석입니다. 연석 조건을 해제해도 같은 블록·열 안에서만 좌석을 찾습니다.</p></details>
-    <details><summary>학생·장애인·노약자 할인은 어떻게 적용되나요?</summary><p>가상 잠실야구장 안내 기준 우대 대상 구역(3루 B구역·1루 D구역 등)에서 학생·장애인·노약자 본인 좌석에 우대 할인이 적용됩니다. 할인 대상이 아닌 일반 일행은 일반 요금을 적용하며, 세부 할인 금액은 요금과 할인 규정을 따릅니다.</p></details>
-    <details><summary>전체 예산에는 무엇이 포함되나요?</summary><p>입력하는 예산은 일행 전체의 입장권 예산입니다. 가상 경기의 예매 수수료는 0원이며, 교통비나 식비는 이 계산에 포함하지 않습니다.</p></details>
+    <details><summary>모든 가격은 한 사람(1인) 기준인가요?</summary><p>네, 입력하는 예산과 후보 카드·가격 비교 그래프의 기준 금액은 모두 1인(한 사람) 기준입니다. 여러 명이 함께 가는 경우 인원수(people)에 맞춰 1인당 가격과 총합을 함께 안내합니다.</p></details>
+    <details><summary>학생 할인과 장애인·노약자 할인은 어떻게 다르나요?</summary><p>장애인·노약자(경로우대) 할인이 학생 할인보다 더 저렴하게 적용됩니다. 할인 대상이 아닌 일반 관람객은 정가(1인 기준)를 적용합니다.</p></details>
+    <details><summary>외야(F구역)도 예매·추천받을 수 있나요?</summary><p>네, 분위기에서 외야 또는 상관없음을 선택하거나 외야(F구역)를 지정해 조회하면 외야석 후보도 함께 확인할 수 있습니다. (단, 실제 좌석 목록에 F구역 좌석이 등록되어 있어야 합니다.)</p></details>
+    <details><summary>연석과 비연석의 차이는?</summary><p>같은 블록·열의 연속된 좌석 번호를 뜻합니다. 예를 들어 5번과 6번은 연석이지만 1번과 3번은 비연석입니다. 연석 조건을 해제해도 같은 블록·열 안에서만 좌석을 찾습니다.</p></details>
   </div>
   <p class="guide-note">가상 구장 안내 출처: 구역별_관람_안내 · 요금과_할인 · 서비스 명세(SPEC.md). 추천 가능 여부와 가격은 조회 시점의 가상 좌석 데이터로 계산합니다.</p>
   <h3 class="guide-subtitle">실제 야구장에 갈 때 참고할 준비 팁</h3>
   <div class="guide-prep">
-    <ul><li>경기 시작 시각과 입장 방법, 티켓의 1루·3루·외야 구역·열·번호를 미리 확인하세요.</li><li>할인 좌석 이용 시 학생증·복지카드·신분증 등 증빙 서류를 지참하고, 날씨에 맞는 옷과 모자를 준비하세요.</li><li>관람 중에는 타구에 주의하고 통로를 막거나 다른 관람객의 시야를 가리지 않도록 해 주세요.</li></ul>
+    <ul><li>경기 시작 시각과 입장 방법, 티켓의 1루·3루·중앙·외야 구역·열·번호를 미리 확인하세요.</li><li>학생·장애인·노약자 할인 적용 시 학생증·복지카드·신분증 등 증빙 서류를 지참하세요.</li><li>관람 중에는 타구에 주의하고 통로를 막거나 다른 관람객의 시야를 가리지 않도록 해 주세요.</li></ul>
     <p>일반적인 관람 팁입니다. 실제 입장·할인·반입 규정은 각 구단과 경기장의 공식 안내를 확인하세요. 이 교육용 웹앱은 실제 예매를 지원하지 않습니다.</p>
   </div>
   <a class="guide-back" href="#conditions-title">관람 조건 입력으로 돌아가기 ↑</a>
@@ -295,10 +296,10 @@ let requestInFlight=false,hasResult=false;
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 
 const questionPresets=[
-  {"id":"cheer","title":"친구와 신나는 응원","description":"2명 · 5만 원 · 1루·3루 연석","people":2,"students":0,"disabled":0,"seniors":0,"budget":50000,"preference":"응원","together":true,"goal":"친구랑 둘이 총 5만 원 안에서 1루(C·D구역) 또는 3루(A·B구역) 응원단 가까이에 붙어 앉을 수 있는 좌석을 추천해 줘."},
-  {"id":"student","title":"학생 할인 받기","description":"학생 2명 · 3만 5천 원 · 비연석 허용","people":2,"students":2,"disabled":0,"seniors":0,"budget":35000,"preference":"응원","together":false,"goal":"학생 두 명이 총 3만 5천 원 안에서 할인받을 수 있는 1루·3루 응원 좌석을 찾아 줘. 떨어져 앉아도 괜찮아."},
-  {"id":"welfare","title":"장애인·노약자 우대","description":"2명(장애인·노약자 포함) · 3만 5천 원 · 연석","people":2,"students":0,"disabled":1,"seniors":0,"budget":35000,"preference":"응원","together":true,"goal":"장애인 또는 노약자 우대 할인을 받아 두 명이 총 3만 5천 원 안에서 붙어 앉을 수 있는 좌석을 추천해 줘."},
-  {"id":"view","title":"경기에 집중하기","description":"2명 · 6만 원 · 연석","people":2,"students":0,"disabled":0,"seniors":0,"budget":60000,"preference":"경기 관람","together":true,"goal":"두 명이 총 6만 원 안에서 붙어 앉아 경기 전체를 보기 좋은 중앙 E구역이나 외야 F구역 좌석을 추천해 줘."}
+  {"id":"cheer","title":"친구와 신나는 응원","description":"1인 2만 5천 원 · 2명 · 1루·3루 연석","people":2,"students":0,"disabled":0,"seniors":0,"budget":25000,"preference":"응원","together":true,"goal":"1인 예산 2만 5천 원 안에서 친구와 1루(C·D구역) 또는 3루(A·B구역) 응원단 가까이에 붙어 앉을 좌석을 추천해 줘."},
+  {"id":"student","title":"학생 할인 받기","description":"1인 1만 8천 원 · 학생 1명 · 비연석","people":1,"students":1,"disabled":0,"seniors":0,"budget":18000,"preference":"응원","together":false,"goal":"1인 예산 1만 8천 원 안에서 학생 할인이 적용되는 좌석을 찾아 줘."},
+  {"id":"welfare","title":"장애인·노약자 우대","description":"1인 1만 5천 원 · 가장 큰 할인 · 연석","people":1,"students":0,"disabled":1,"seniors":0,"budget":15000,"preference":"상관없음","together":true,"goal":"장애인·노약자 우대 할인을 받아 1인 1만 5천 원 예산에 맞는 가장 저렴한 좌석을 추천해 줘."},
+  {"id":"outfield","title":"외야석 예매·추천","description":"1인 1만 5천 원 · F구역 외야 · 연석","people":1,"students":0,"disabled":0,"seniors":0,"budget":15000,"preference":"외야","together":true,"goal":"1인 예산 1만 5천 원 안에서 외야(F구역) 좌석을 추천하고 예매 가능 여부를 확인해 줘."}
 ];
 function applyPreset(p,get){
   for(const id of ['people','students','disabled','seniors','budget','preference','goal'])get(id).value=String(p[id]??0);
@@ -314,13 +315,13 @@ function setupPresets(form,presets,get){
     applyPreset(p,get);
     invalidateResults();
     mark(p.id);
-    status.textContent='관람 조건과 질문을 입력했어요. 좌석 미리보기 또는 AI에게 묻기를 눌러 주세요.';
+    status.textContent='1인 기준 관람 조건과 질문을 입력했어요. 좌석 미리보기 또는 AI에게 묻기를 눌러 주세요.';
   }));
   function clear(e){
     if(!['people','students','disabled','seniors','budget','preference','goal','together'].includes(e.target.id))return;
     if(buttons.some(b=>b.getAttribute('aria-pressed')==='true')){
       mark(null);
-      status.textContent='관람 조건을 직접 수정했어요. 질문 내용도 조건과 일치하는지 확인해 주세요.';
+      status.textContent='관람 조건을 직접 수정했어요. 1인 기준 예산과 질문 내용이 맞는지 확인해 주세요.';
     }
   }
   form.addEventListener('input',clear);
@@ -349,41 +350,47 @@ function highlightZone(best=null){
   const selected=zones.find(z=>best&&z.dataset.section===best.section);
   zones.forEach(z=>z.classList.toggle('active',z===selected));
   const status=document.getElementById('map-status');
-  status.textContent=selected?best.section+'구역 '+best.block+' 블록 · '+best.row+'열 '+best.seats.join('·')+'번 추천 좌석 표시 중':'좌석을 추천받으면 해당 구역이 표시됩니다.';
+  const zoneNames={A:'A구역(3루 응원단상 앞)',B:'B구역(3루 응원단상 옆)',C:'C구역(1루 응원단상 앞)',D:'D구역(1루 응원단상 옆)',E:'E구역(중앙석)',F:'F구역(외야)'};
+  status.textContent=selected?(zoneNames[best.section]||best.section+'구역')+' '+best.block+' 블록 · '+best.row+'열 '+best.seats.join('·')+'번 추천 좌석 표시 중':'좌석을 추천받으면 해당 구역이 표시됩니다.';
 }
-function budgetInfo(total,budget){
-  const percent=budget>0?total/budget*100:null;
-  return {remaining:budget-total,percent,fill:percent===null?0:Math.max(0,Math.min(100,percent))};
+function perPersonAmount(amount,people){
+  const count=Math.max(1,Number(people)||1);
+  return Math.round(amount/count);
 }
-function renderBudget(parent,total,budget,add,won){
-  const info=budgetInfo(total,budget);
+function budgetInfo(perPerson,budget){
+  const percent=budget>0?perPerson/budget*100:null;
+  return {remaining:budget-perPerson,percent,fill:percent===null?0:Math.max(0,Math.min(100,percent))};
+}
+function renderBudget(parent,perPerson,budget,add,won){
+  const info=budgetInfo(perPerson,budget);
   const box=add(parent,'div','');box.className='budget-summary';
   const header=add(box,'div','');header.className='budget-line';
-  add(header,'span','예산 사용률');
-  add(header,'b',info.percent===null?'예산 0원':info.percent.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%');
+  add(header,'span','1인 기준 예산 사용률');
+  add(header,'b',info.percent===null?'1인 예산 0원':info.percent.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%');
   if(info.percent!==null){
-    const meter=add(box,'div','');meter.className='budget-meter';meter.setAttribute('role','meter');meter.setAttribute('aria-label','전체 예산 사용률');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow',String(info.fill));meter.setAttribute('aria-valuetext',info.percent.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%');
+    const meter=add(box,'div','');meter.className='budget-meter';meter.setAttribute('role','meter');meter.setAttribute('aria-label','1인 기준 예산 사용률');meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow',String(info.fill));meter.setAttribute('aria-valuetext',info.percent.toLocaleString('ko-KR',{maximumFractionDigits:1})+'%');
     const fill=add(meter,'div','');fill.className='budget-fill';fill.style.width=info.fill+'%';
   }
   const footer=add(box,'div','');footer.className='budget-line budget-footer';
-  add(footer,'span','전체 예산 '+won(budget));
-  add(footer,'b',info.remaining<0?won(-info.remaining)+' 초과':info.remaining===0?'남은 예산 0원':won(info.remaining)+' 남음');
+  add(footer,'span','1인 기준 예산 '+won(budget));
+  add(footer,'b',info.remaining<0?won(-info.remaining)+' 초과':info.remaining===0?'남은 1인 예산 0원':won(info.remaining)+' 남음');
 }
-function renderPriceChart(parent,chart,budget,add,won){
+function renderPriceChart(parent,chart,budget,people,add,won){
   if(!chart.length)return;
-  add(parent,'h3','후보별 총가격');
+  add(parent,'h3','후보별 1인 기준 가격 비교');
   const key=add(parent,'div','');key.className='chart-key';
-  add(key,'span','전체 예산 '+won(budget));add(key,'span','│ 예산 기준선');
-  const max=Math.max(budget,...chart.map(c=>c.total),1);
-  for(const c of chart){
+  add(key,'span','1인 기준 예산 '+won(budget));add(key,'span','│ 1인 예산 기준선');
+  const items=chart.map(c=>({...c,perPerson:perPersonAmount(c.total,people)}));
+  const max=Math.max(budget,...items.map(c=>c.perPerson),1);
+  for(const c of items){
     const row=add(parent,'div','');row.className='price-chart-row';
     const label=add(row,'div','');label.className='budget-line';
-    add(label,'span',c.label+' · '+won(c.total));
-    const amount=c.total-budget;
-    const difference=add(label,'b',amount>0?won(amount)+' 초과':amount===0?'예산과 동일':won(-amount)+' 남음');
+    add(label,'span',c.label+' · 1인 '+won(c.perPerson)+(people>1?' (총 '+won(c.total)+')':''));
+    const amount=c.perPerson-budget;
+    const difference=add(label,'b',amount>0?won(amount)+' 초과':amount===0?'1인 예산과 동일':won(-amount)+' 남음');
     if(amount>0)difference.className='over-budget-text';
     const track=add(row,'div','');track.className='track price-track';track.setAttribute('aria-hidden','true');
-    const bar=add(track,'div','');bar.className='bar'+(amount>0?' over-budget':'');bar.style.width=(100*c.total/max)+'%';
+    const bar=add(track,'div','');bar.className='bar'+(amount>0?' over-budget':'');bar.style.width=(100*c.perPerson/max)+'%';
     const line=add(track,'span','');line.className='budget-marker';line.style.left=(100*budget/max)+'%';
   }
 }
@@ -391,8 +398,8 @@ function renderCandidates(parent,quotes,docs,people,budget,highlight,add,won){
   const eligible=quotes.filter(c=>c.eligible);
   const top=eligible.slice(0,3);
   if(!top.length)return false;
-  add(parent,'h3','추천 좌석 TOP '+top.length);
-  const hint=add(parent,'p','조건에 맞는 후보 '+eligible.length+'개 중 '+top.length+'개 · 서버 추천 순서(총가격 우선)');
+  add(parent,'h3','추천 좌석 TOP '+top.length+' (1인 기준)');
+  const hint=add(parent,'p','조건에 맞는 후보 '+eligible.length+'개 중 '+top.length+'개 · 서버 추천 순서(1인 가격 우선)');
   hint.className='candidate-hint';
   const group=add(parent,'div','');group.className='candidate-list';
   const cards=[];
@@ -405,11 +412,16 @@ function renderCandidates(parent,quotes,docs,people,budget,highlight,add,won){
     });
   }
   top.forEach((c,i)=>{
+    const eachPrice=perPersonAmount(c.total,people);
+    const eachBase=perPersonAmount(c.base,people);
     const card=add(group,'article','');card.className='candidate-card';
     const rank=add(card,'div',i===0?'01 · 최우선 추천':String(i+1).padStart(2,'0')+' · 추천 후보');rank.className='candidate-rank';
     add(card,'strong',c.section+'구역 · '+c.block+' 블록 · '+c.row+'열 '+c.seats.join('·')+'번');
-    const price=add(card,'p',won(c.total)+' · '+people+'명');price.className='candidate-price';
-    renderBudget(card,c.total,budget,add,won);
+    const price=add(card,'p','1인 '+won(eachPrice));price.className='candidate-price';
+    if(people>1){
+      const sub=add(card,'div',people+'명 합계 '+won(c.total));sub.className='candidate-subprice';
+    }
+    renderBudget(card,eachPrice,budget,add,won);
     const ref=c.refs.find(r=>r.startsWith('구역별_관람_안내 § '+c.section+' '));
     if(ref){
       const label=ref.split(' § ')[1].slice(c.section.length).trim();
@@ -419,8 +431,8 @@ function renderCandidates(parent,quotes,docs,people,budget,highlight,add,won){
     const together=c.seats.length===1||c.seats.every((n,j)=>j===0||n===c.seats[j-1]+1);
     const tags=add(card,'div','');tags.className='candidate-tags';
     add(tags,'span',people===1?'1인 좌석':together?'연석':'같은 블록·열, 비연석');
-    add(tags,'span','예산 이내');
-    if(c.base>c.total)add(tags,'span','할인 '+won(c.base-c.total));
+    add(tags,'span','1인 예산 이내');
+    if(eachBase>eachPrice)add(tags,'span','할인 '+won(eachBase-eachPrice));
     const source=add(card,'details','');add(source,'summary','추천 근거');add(source,'small',c.refs.join(' / '));
     const button=add(card,'button','배치도에서 보기');button.type='button';button.className='secondary map-select';button.onclick=()=>{select(i);mobileJump('seat-map',true);};
     cards.push({card,button});
@@ -445,7 +457,7 @@ function summarizeStep(entry,won){
     if(tool==='price_seats'){
       const eligible=r.filter(c=>c.eligible);
       summary='후보 '+r.length+'개 계산 · 조건 충족 '+eligible.length+'개';
-      if(eligible.length&&Number.isFinite(eligible[0].total))summary+=' · 첫 추천 '+won(eligible[0].total);
+      if(eligible.length&&Number.isFinite(eligible[0].total))summary+=' · 첫 추천 총액 '+won(eligible[0].total);
     }
     if(tool==='draw_chart')summary='가격 비교 데이터 '+r.length+'개 생성';
   }
@@ -475,32 +487,32 @@ function renderExecution(parent,log,mode,add,won){
   });
 }
 function chooseAlternatives(original,relaxed,d){
-  const cheapest=qs=>[...qs].sort((a,b)=>a.total-b.total)[0];
+  const cheapest=qs=>[...qs].sort((a,b)=>perPersonAmount(a.total,d.people)-perPersonAmount(b.total,d.people))[0];
   const base=Array.isArray(original)?original:[];
   const loose=Array.isArray(relaxed)?relaxed:[];
   const result=[];
   function option(label,quote,changes){
     if(quote)result.push({label,quote,changes});
   }
-  const more=cheapest(base.filter(c=>c.match&&c.total>d.budget&&c.total<=1000000));
-  option('예산만 늘리기',more,more?{budget:more.total}:{});
+  const more=cheapest(base.filter(c=>c.match&&perPersonAmount(c.total,d.people)>d.budget&&perPersonAmount(c.total,d.people)<=1000000));
+  option('1인 예산만 늘리기',more,more?{budget:perPersonAmount(more.total,d.people)}:{});
   if(d.preference!=='상관없음'){
-    option('관람 분위기 변경',cheapest(base.filter(c=>!c.match&&c.total<=d.budget)),{preference:'상관없음'});
+    option('관람 분위기 변경',cheapest(base.filter(c=>!c.match&&perPersonAmount(c.total,d.people)<=d.budget)),{preference:'상관없음'});
   }
   if(d.together&&d.people>1){
-    option('연석 조건 완화',cheapest(loose.filter(c=>c.match&&c.total<=d.budget)),{together:false});
+    option('연석 조건 완화',cheapest(loose.filter(c=>c.match&&perPersonAmount(c.total,d.people)<=d.budget)),{together:false});
   }
   if(result.length===0){
     const combined=[];
     if(d.preference!=='상관없음'){
-      const c=cheapest(base.filter(c=>!c.match&&c.total>d.budget&&c.total<=1000000));
-      if(c)combined.push({label:'분위기 변경 + 예산 조정',quote:c,changes:{preference:'상관없음',budget:c.total}});
+      const c=cheapest(base.filter(c=>!c.match&&perPersonAmount(c.total,d.people)>d.budget&&perPersonAmount(c.total,d.people)<=1000000));
+      if(c)combined.push({label:'분위기 변경 + 1인 예산 조정',quote:c,changes:{preference:'상관없음',budget:perPersonAmount(c.total,d.people)}});
     }
     if(d.together&&d.people>1){
-      const c=cheapest(loose.filter(c=>c.match&&c.total>d.budget&&c.total<=1000000));
-      if(c)combined.push({label:'연석 완화 + 예산 조정',quote:c,changes:{together:false,budget:c.total}});
+      const c=cheapest(loose.filter(c=>c.match&&perPersonAmount(c.total,d.people)>d.budget&&perPersonAmount(c.total,d.people)<=1000000));
+      if(c)combined.push({label:'연석 완화 + 1인 예산 조정',quote:c,changes:{together:false,budget:perPersonAmount(c.total,d.people)}});
       if(d.preference!=='상관없음'){
-        const b=cheapest(loose.filter(c=>!c.match&&c.total<=d.budget));
+        const b=cheapest(loose.filter(c=>!c.match&&perPersonAmount(c.total,d.people)<=d.budget));
         if(b)combined.push({label:'연석 완화 + 분위기 변경',quote:b,changes:{together:false,preference:'상관없음'}});
       }
     }
@@ -509,7 +521,8 @@ function chooseAlternatives(original,relaxed,d){
   return result.slice(0,3);
 }
 async function fetchPreviewConditions(d,fetcher){
-  const res=await fetcher('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,mode:'preview',goal:''})});
+  const totalBudget=d.budget*Math.max(1,d.people||1);
+  const res=await fetcher('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,budget:totalBudget,mode:'preview',goal:''})});
   const x=await res.json();
   if(!res.ok||x.error||!Array.isArray(x.quotes))throw Error(x.error||'대안 좌석 계산에 실패했습니다.');
   return x.quotes;
@@ -521,17 +534,18 @@ function applyAlternative(d,changes,get){
 }
 function renderAlternativeCards(panel,options,d,add,won,onApply,partial){
   if(!options.length){
-    add(panel,'p',partial?'일부 대안 계산에 실패했습니다. 연석 조건을 직접 바꾸고 미리보기를 다시 실행해 주세요.':'확인한 조건 조정 범위에서도 가능한 좌석을 찾지 못했습니다. 현재 데이터에서는 인원 또는 예산 등 다른 조건의 조정이 필요할 수 있어요.');
+    add(panel,'p',partial?'일부 대안 계산에 실패했습니다. 연석 조건을 직접 바꾸고 미리보기를 다시 실행해 주세요.':'확인한 조건 조정 범위에서도 가능한 좌석을 찾지 못했습니다. 현재 데이터에서는 인원 또는 1인 예산 등 다른 조건의 조정이 필요할 수 있어요.');
     return;
   }
   if(partial)add(panel,'p','일부 대안은 조회하지 못했습니다. 아래는 계산에 성공한 결과입니다.');
   for(const o of options){
     const c=o.quote;
+    const eachQuote=perPersonAmount(c.total,d.people);
     const card=add(panel,'article','');card.className='alternative-card';
     add(card,'strong',o.label);
-    const line=add(card,'div',c.section+'구역 · '+c.block+' 블록 · '+c.row+'열 '+c.seats.join('·')+'번 · '+won(c.total));line.className='alternative-quote';
+    const line=add(card,'div',c.section+'구역 · '+c.block+' 블록 · '+c.row+'열 '+c.seats.join('·')+'번 · 1인 '+won(eachQuote));line.className='alternative-quote';
     const changes=[];
-    if('budget' in o.changes)changes.push('전체 예산 '+won(d.budget)+' → '+won(o.changes.budget)+' (+'+won(o.changes.budget-d.budget)+')');
+    if('budget' in o.changes)changes.push('1인 예산 '+won(d.budget)+' → '+won(o.changes.budget)+' (+'+won(o.changes.budget-d.budget)+')');
     if('preference' in o.changes)changes.push('분위기: '+d.preference+' → '+o.changes.preference);
     if('together' in o.changes)changes.push('연석 필수 → 같은 블록·열 내 비연석 허용');
     const desc=add(card,'div',changes.join(' / '));desc.className='alternative-changes';
@@ -552,7 +566,7 @@ async function renderAlternatives(panel,d,baseQuotes,add,won,fetcher,onApply){
       try{relaxed=await fetchPreviewConditions({...d,together:false},fetcher);}
       catch(err){partial=true;}
     }
-    status.textContent='인원과 학생·장애인·노약자 수는 유지합니다. 아래 금액은 가상 좌석 데이터의 별도 미리보기 계산이며, 조건은 버튼을 눌러야 변경됩니다. 적용 시 기존 AI 질문은 초기화됩니다.';
+    status.textContent='인원과 학생·장애인·노약자 수는 유지합니다. 아래 금액은 1인 기준 별도 미리보기 계산이며, 조건은 버튼을 눌러야 변경됩니다. 적용 시 기존 AI 질문은 초기화됩니다.';
     renderAlternativeCards(panel,chooseAlternatives(base,relaxed,d),d,add,won,onApply,partial);
   }catch(err){status.textContent='대안 조회 실패: '+err.message;}
 }
@@ -564,11 +578,12 @@ if(d.students+d.disabled+d.seniors>d.people){
   input.setCustomValidity('학생·장애인·노약자 수의 합계는 관람 인원보다 많을 수 없습니다.');
   input.reportValidity();input.setCustomValidity('');return;
 }
+const payload={...d,budget:d.budget*Math.max(1,d.people||1)};
 requestInFlight=true;hasResult=false;
 const controls=[...form.querySelectorAll('button,input,select,textarea')].map(el=>({el,disabled:el.disabled}));
 controls.forEach(({el})=>el.disabled=true);
 highlightZone();out.textContent='확인 중…';out.setAttribute('aria-busy','true');mobileJump('out',true);
-try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});let x;
+try{const res=await fetch('/api/recommend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let x;
 try{x=await res.json()}catch{throw Error('서버 응답을 읽을 수 없습니다. 잠시 후 다시 시도해 주세요.');}
 if(!res.ok||x.error)throw Error(x.error||'서버 요청에 실패했습니다.');
 if(!Array.isArray(x.log)||!Array.isArray(x.chart)||(x.quotes!==null&&!Array.isArray(x.quotes)))throw Error('서버 응답 형식을 확인해 주세요.');
@@ -589,13 +604,13 @@ const onApply=changes=>{
   document.getElementById('preset-status').textContent='대안 조건을 적용하고 기존 AI 질문을 초기화했어요.';
   form.requestSubmit(form.querySelector('button[value="preview"]'));
 };
-renderPriceChart(out,x.chart,d.budget,add,won);
+renderPriceChart(out,x.chart,d.budget,d.people,add,won);
 renderExecution(out,x.log,mode,add,won);
 for(const [title,val] of [['검색한 문서',x.docs],['전체 도구 실행 기록 (JSON)',x.log]]){const det=add(out,'details','');add(det,'summary',title);add(det,'pre',JSON.stringify(val,null,2))}
 if(alternativePanel){
   if(mode==='preview')await renderAlternatives(alternativePanel,d,x.quotes,add,won,fetch,onApply);
   else{
-    const prompt=add(alternativePanel,'p','AI의 응답과 별도로 현재 입력 조건에서 가능한 대안을 미리보기 데이터로 확인할 수 있습니다.');
+    const prompt=add(alternativePanel,'p','AI의 응답과 별도로 현재 입력 조건에서 가능한 대안을 1인 기준 미리보기 데이터로 확인할 수 있습니다.');
     const b=add(alternativePanel,'button','대안 좌석 확인 (미리보기)');b.type='button';b.className='secondary';
     b.onclick=async()=>{b.disabled=true;prompt.textContent='별도 미리보기 계산 결과입니다.';await renderAlternatives(alternativePanel,d,null,add,won,fetch,onApply);};
   }
