@@ -225,10 +225,10 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
 <a class="mobile-back" href="#conditions-title">관람 조건 다시 수정 ↑</a>
 <div class="seat-map" id="seat-map" tabindex="-1">
   <h3>잠실야구장 좌석 배치도 (1루·3루·중앙석·외야)</h3>
-  <small>잠실야구장 3루(A·B구역), 1루(C·D구역), 중앙석(E구역), 외야(F구역) 및 양쪽 응원단상 개념도입니다.</small>
+  <small>잠실야구장 3루(A·B구역), 1루(C·D구역), 중앙석(E구역), 외야(F구역) 및 B·D구역 방향 응원단상 개념도입니다.</small>
   <svg viewBox="0 0 340 250" role="img" aria-labelledby="map-title map-desc">
-    <title id="map-title">잠실야구장 1루·3루·중앙석·외야 좌석 및 양쪽 응원단상 개념도</title>
-    <desc id="map-desc">3루 쪽에는 A·B구역과 응원단상, 1루 쪽에는 C·D구역과 응원단상, 중앙 하단에는 E구역(중앙석), 상단에는 F구역(외야)이 반듯하게 배치되어 있습니다.</desc>
+    <title id="map-title">잠실야구장 1루·3루·중앙석·외야 좌석 및 B·D구역 방향 응원단상 개념도</title>
+    <desc id="map-desc">3루 쪽에는 A·B구역과 B구역 진행 방향 응원단상, 1루 쪽에는 C·D구역과 D구역 진행 방향 응원단상, 중앙 하단에는 E구역(중앙석), 상단에는 F구역(외야)이 배치되어 있습니다.</desc>
     <rect x="0" y="0" width="340" height="250" rx="12" fill="#e9efe3"/>
     <path d="M170 197L45 79Q170 -45 295 79Z" fill="#82b38a" stroke="#477d59" stroke-width="2"/>
     <!-- 외야 구역 (F구역) -->
@@ -246,14 +246,12 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
     <g class="zone" data-section="C"><path d="M274 156L245 137L189 193L218 215Z" fill="#f3c47d"/><text x="231" y="180">C구역</text></g>
     <!-- 중앙석 (E구역) -->
     <g class="zone" data-section="E"><path d="M130 218Q170 183 210 218L224 234Q170 247 116 234Z" fill="#c9d2b4"/><text x="170" y="229">E구역 · 중앙석</text></g>
-    <!-- 3루 쪽 응원단상 (수평 막대 + 수직 지시선으로 반듯하게 정렬) -->
-    <line x1="72" y1="131" x2="88" y2="131" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
-    <line x1="80" y1="134" x2="80" y2="155" stroke="#c92a2a" stroke-width="1.3"/>
-    <text x="80" y="165" font-size="9.5" font-weight="700" fill="#684522" text-anchor="middle">응원단상(3루)</text>
-    <!-- 1루 쪽 응원단상 (수평 막대 + 수직 지시선으로 반듯하게 정렬) -->
-    <line x1="252" y1="131" x2="268" y2="131" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
-    <line x1="260" y1="134" x2="260" y2="155" stroke="#c92a2a" stroke-width="1.3"/>
-    <text x="260" y="165" font-size="9.5" font-weight="700" fill="#684522" text-anchor="middle">응원단상(1루)</text>
+    <!-- 3루 쪽 응원단상 (B구역이 뻗어 나가는 각도에 맞춰 기울임) -->
+    <line x1="72" y1="126" x2="89" y2="139" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
+    <text x="58" y="156" font-size="9.5" font-weight="700" fill="#684522" text-anchor="middle" transform="rotate(27 58 156)">응원단상(3루)</text>
+    <!-- 1루 쪽 응원단상 (D구역이 뻗어 나가는 각도에 맞춰 기울임) -->
+    <line x1="268" y1="126" x2="251" y2="139" stroke="#c92a2a" stroke-width="5" stroke-linecap="round"/>
+    <text x="282" y="156" font-size="9.5" font-weight="700" fill="#684522" text-anchor="middle" transform="rotate(-27 282 156)">응원단상(1루)</text>
   </svg>
   <div class="map-legend">
     <span><i style="background:#f3c47d"></i>A구역 · 3루 응원단상 앞</span>
