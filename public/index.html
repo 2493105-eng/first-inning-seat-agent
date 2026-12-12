@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>첫 직관 · 한빛야구장</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>첫 직관 · 잠실야구장</title>
 <style>
 /* Visual system: keep the recommendation engine and all form fields unchanged. */
 :root{color-scheme:light;--ink:#19372d;--muted:#52685f;--green:#164f3c;--line:#dce3dc;--paper:#f3f5f0;--gold:#e5b66d}
@@ -214,20 +214,20 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
   .mobile-nav a{font-size:12px}
 }
 </style></head><body>
-<header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>한빛야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
+<header><div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">FI</span><div><strong>FIRST INNING</strong><small>잠실야구장 · 첫 직관 안내</small></div></div><span class="demo-label">교육용 가상 경기</span></div></header>
 <main>
 <div class="hero"><div class="hero-copy"><p class="eyebrow">YOUR FIRST BALLGAME</p><h1>첫 직관,<br>어디 앉을까?</h1><p>친구와 함께하는 첫 야구 관람. 인원과 예산, 원하는 분위기에 맞는 좌석을 찾아보세요.</p><div class="hero-tags"><span>예산에 맞는 좌석</span><span>일행과 연석</span><span>학생 할인 확인</span></div><a class="guide-jump" href="#beginner-guide">첫 직관 가이드 보기 ↓</a></div>
 <svg class="hero-art" viewBox="0 0 320 260" aria-hidden="true"><path d="M160 230L15 85Q160 -55 305 85Z" fill="#83b88a" stroke="#d0e2ce" stroke-width="2"/><path d="M160 230L83 153L160 76L237 153Z" fill="#e2b97c"/><path d="M160 210L103 153L160 96L217 153Z" fill="#83b88a"/><path d="M160 230L15 85M160 230L305 85" stroke="#fff" fill="none" stroke-width="2"/><circle cx="160" cy="153" r="10" fill="#e2b97c"/><g fill="#fff"><rect x="155" y="225" width="10" height="10" transform="rotate(45 160 230)"/><rect x="78" y="148" width="10" height="10" transform="rotate(45 83 153)"/><rect x="155" y="71" width="10" height="10" transform="rotate(45 160 76)"/><rect x="232" y="148" width="10" height="10" transform="rotate(45 237 153)"/></g></svg>
 </div>
 <nav class="mobile-nav" aria-label="모바일 빠른 이동"><a href="#conditions-title">관람 조건</a><a href="#results-title">좌석 안내</a><a href="#beginner-guide">직관 가이드</a></nav>
-<div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>함께 갈 사람과 예산을 설정해 주세요.</p></div></div><form id="form"><div class="preset-panel"><h3 id="preset-title">처음이라면 이렇게 물어보세요</h3><p>예시를 선택하면 관람 조건과 질문이 함께 입력됩니다.</p><div class="preset-grid" role="group" aria-labelledby="preset-title"><button type="button" class="secondary preset-button" data-preset="cheer" aria-pressed="false"><strong>친구와 신나는 응원</strong><small>2명 · 5만 원 · 연석</small></button><button type="button" class="secondary preset-button" data-preset="student" aria-pressed="false"><strong>학생 할인 받기</strong><small>학생 2명 · 3만 5천 원 · 비연석 허용</small></button><button type="button" class="secondary preset-button" data-preset="cheap" aria-pressed="false"><strong>가장 저렴하게 관람</strong><small>1명 · 2만 원 · 분위기 무관</small></button><button type="button" class="secondary preset-button" data-preset="view" aria-pressed="false"><strong>경기에 집중하기</strong><small>2명 · 6만 원 · 연석</small></button></div><p id="preset-status" role="status">원하는 예시를 선택하거나 아래 조건을 직접 입력하세요.</p></div><div class="row"><label>관람 인원<input id="people" type="number" inputmode="numeric" step="1" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" inputmode="numeric" step="1" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 이 조건에 맞는 자리와 추천 이유를 알려줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 Gemini 무료 사용 한도 내에서 제공됩니다. 질문에는 개인정보를 넣지 마세요.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>좌석 위치와 추천 결과를 확인해 보세요.</p></div></div>
+<div class="grid"><section aria-labelledby="conditions-title"><div class="panel-head"><span class="step-index" aria-hidden="true">01</span><div><h2 id="conditions-title">관람 조건</h2><p>함께 갈 사람과 예산을 설정해 주세요.</p></div></div><form id="form"><div class="preset-panel"><h3 id="preset-title">처음이라면 이렇게 물어보세요</h3><p>예시를 선택하면 관람 조건과 질문이 함께 입력됩니다.</p><div class="preset-grid" role="group" aria-labelledby="preset-title"><button type="button" class="secondary preset-button" data-preset="cheer" aria-pressed="false"><strong>친구와 신나는 응원</strong><small>2명 · 5만 원 · 연석</small></button><button type="button" class="secondary preset-button" data-preset="student" aria-pressed="false"><strong>학생 할인 받기</strong><small>학생 2명 · 3만 5천 원 · 비연석 허용</small></button><button type="button" class="secondary preset-button" data-preset="cheap" aria-pressed="false"><strong>가장 저렴하게 관람</strong><small>1명 · 2만 원 · 분위기 무관</small></button><button type="button" class="secondary preset-button" data-preset="view" aria-pressed="false"><strong>경기에 집중하기</strong><small>2명 · 6만 원 · 연석</small></button></div><p id="preset-status" role="status">원하는 예시를 선택하거나 아래 조건을 직접 입력하세요.</p></div><div class="row"><label>관람 인원<input id="people" type="number" inputmode="numeric" step="1" min="1" max="6" value="2" required></label><label>그중 학생 수<input id="students" type="number" inputmode="numeric" step="1" min="0" max="6" value="0" required></label></div><label>전체 예산 (원)<input id="budget" type="number" inputmode="numeric" step="1" min="0" max="1000000" value="50000" required></label><label>원하는 분위기<select id="preference"><option>응원</option><option>경기 관람</option><option>상관없음</option></select></label><label class="toggle-field"><input type="checkbox" id="together" checked> 일행끼리 붙어 앉기</label><label>AI에게 물어볼 내용<textarea id="goal" maxlength="400" placeholder="예: 잠실야구장 1루 쪽 응원단상 근처 자리와 추천 이유를 알려줘."></textarea></label><div class="actions"><button type="submit" value="agent">AI에게 묻기</button><button type="submit" class="secondary" value="preview">좌석 미리보기</button></div><small class="form-hint">미리보기는 API 키 없이 이용할 수 있습니다. AI 답변은 Gemini 무료 사용 한도 내에서 제공됩니다. 질문에는 개인정보를 넣지 마세요.</small><details><summary>도구 권한 확인</summary><button class="secondary" value="safety">예약 요청 차단 시연</button></details></form></section><section aria-labelledby="results-title"><div class="panel-head"><span class="step-index" aria-hidden="true">02</span><div><h2 id="results-title">좌석 안내</h2><p>좌석 위치와 추천 결과를 확인해 보세요.</p></div></div>
 <a class="mobile-back" href="#conditions-title">관람 조건 다시 수정 ↑</a>
 <div class="seat-map" id="seat-map" tabindex="-1">
-  <h3>한빛야구장 좌석 배치도</h3>
-  <small>가상 구역의 이해를 돕는 개념도 · 실제 좌석 위치나 축척이 아닙니다.</small>
+  <h3>잠실야구장 좌석 배치도</h3>
+  <small>잠실야구장 구역 이해를 돕는 개념도 · 응원단상은 1루 쪽 방향 기준으로 표시됩니다.</small>
   <svg viewBox="0 0 340 245" role="img" aria-labelledby="map-title map-desc">
-    <title id="map-title">한빛야구장 A, B, C 구역 개념도</title>
-    <desc id="map-desc">A는 응원단상 바로 앞, B는 응원단상 옆, C는 중앙 관람석입니다. 추천 결과의 구역을 강조합니다.</desc>
+    <title id="map-title">잠실야구장 좌석 및 응원단상 개념도</title>
+    <desc id="map-desc">1루 쪽 방향에 응원단상이 위치하며 A, B, C 구역 및 추천 구역을 강조합니다.</desc>
     <rect x="0" y="0" width="340" height="245" rx="12" fill="#e9efe3"/>
     <path d="M170 197L45 79Q170 -45 295 79Z" fill="#82b38a" stroke="#477d59" stroke-width="2"/>
     <path d="M170 194L98 122L170 50L242 122Z" fill="#d9b68a"/>
@@ -235,34 +235,34 @@ button.preset-button[aria-pressed="true"]{background:#dceadd;border-color:#38794
     <path d="M170 194L45 79M170 194L295 79" fill="none" stroke="#fff" stroke-width="1.5"/>
     <circle cx="170" cy="122" r="7" fill="#d9b68a"/>
     <g fill="#fff"><rect x="166" y="190" width="8" height="8" rx="1" transform="rotate(45 170 194)"/><rect x="94" y="118" width="8" height="8" rx="1" transform="rotate(45 98 122)"/><rect x="166" y="46" width="8" height="8" rx="1" transform="rotate(45 170 50)"/><rect x="238" y="118" width="8" height="8" rx="1" transform="rotate(45 242 122)"/></g>
-    <g class="zone" data-section="B"><path d="M8 62L39 83L91 135L64 153L8 96Z" fill="#b9d3e6"/><text x="44" y="110">B구역</text></g>
-    <g class="zone" data-section="A"><path d="M66 156L95 137L151 193L122 215Z" fill="#f3c47d"/><text x="109" y="180">A구역</text></g>
+    <g class="zone" data-section="B"><path d="M249 135L301 83L332 62L332 96L276 153Z" fill="#b9d3e6"/><text x="296" y="110">B구역</text></g>
+    <g class="zone" data-section="A"><path d="M189 193L245 137L274 156L218 215Z" fill="#f3c47d"/><text x="231" y="180">A구역</text></g>
     <g class="zone" data-section="C"><path d="M130 218Q170 183 210 218L224 234Q170 247 116 234Z" fill="#c9d2b4"/><text x="170" y="230">C구역</text></g>
-    <path d="M48 139L61 128" stroke="#684522" stroke-width="5" stroke-linecap="round"/>
-    <text x="12" y="174" font-size="10" font-weight="700" fill="#684522">응원단상</text>
-    <path d="M48 164L53 137" stroke="#684522" stroke-width="1" stroke-dasharray="3 2"/>
+    <path d="M279 128L292 139" stroke="#684522" stroke-width="5" stroke-linecap="round"/>
+    <text x="292" y="174" font-size="10" font-weight="700" fill="#684522" text-anchor="middle">응원단상(1루쪽)</text>
+    <path d="M292 164L287 137" stroke="#684522" stroke-width="1" stroke-dasharray="3 2"/>
     <text x="170" y="30" font-size="12" text-anchor="middle" fill="#254b36">경기장</text>
   </svg>
   <div class="map-legend">
-    <span><i style="background:#f3c47d"></i>A구역 · 응원단상 바로 앞</span>
-    <span><i style="background:#b9d3e6"></i>B구역 · 응원단상 옆</span>
+    <span><i style="background:#f3c47d"></i>A구역 · 1루 응원단상 앞</span>
+    <span><i style="background:#b9d3e6"></i>B구역 · 1루 응원단상 옆</span>
     <span><i style="background:#c9d2b4"></i>C구역 · 중앙 관람석</span>
     <span><i style="background:#126548"></i>추천 구역</span>
   </div>
   <p class="map-status" id="map-status" aria-live="polite">좌석을 추천받으면 해당 구역이 표시됩니다.</p>
 </div><div id="out" aria-live="polite" tabindex="-1"><div class="empty-state"><span class="empty-icon" aria-hidden="true">?</span><div><strong>아직 추천 결과가 없어요.</strong><p>관람 조건을 입력하고 좌석 미리보기 또는 AI에게 묻기를 눌러 보세요.</p></div></div></div></section></div>
 <section class="guide-section" id="beginner-guide" aria-labelledby="guide-title">
-  <div class="panel-head"><span class="step-index" aria-hidden="true">03</span><div><h2 id="guide-title">첫 직관 가이드</h2><p>야구장을 처음 방문하는 분들을 위한 좌석 선택과 관람 준비 안내</p></div></div>
+  <div class="panel-head"><span class="step-index" aria-hidden="true">03</span><div><h2 id="guide-title">첫 직관 가이드</h2><p>잠실야구장 첫 방문을 위한 좌석 선택과 관람 준비 안내</p></div></div>
   <div class="guide-zones">
-    <div class="guide-zone"><span class="guide-zone-mark a">A</span><h3>응원단상 바로 앞</h3><p>응원가를 부르고 단체 응원에 참여하고 싶다면 A구역을 살펴보세요.</p></div>
-    <div class="guide-zone"><span class="guide-zone-mark b">B</span><h3>응원단상 옆</h3><p>응원단을 가까이서 볼 수 있고, 이 가상 구장에서 학생 할인이 적용되는 구역입니다.</p></div>
+    <div class="guide-zone"><span class="guide-zone-mark a">A</span><h3>1루 응원단상 바로 앞</h3><p>응원가를 부르고 단체 응원에 참여하고 싶다면 A구역(1루 응원단상 앞)을 살펴보세요.</p></div>
+    <div class="guide-zone"><span class="guide-zone-mark b">B</span><h3>1루 응원단상 옆</h3><p>응원단을 가까이서 볼 수 있고, 가상 구장 안내 기준 학생 할인이 적용되는 구역입니다.</p></div>
     <div class="guide-zone"><span class="guide-zone-mark c">C</span><h3>중앙 관람석</h3><p>응원보다 경기에 집중하고 경기장 전체를 보고 싶다면 C구역을 살펴보세요.</p></div>
   </div>
   <h3 class="guide-subtitle">처음 알아두면 좋은 좌석 용어와 요금</h3>
   <div class="guide-faq">
     <details><summary>구역, 블록, 열, 번호는 무엇인가요?</summary><p>구역은 좌석의 큰 분류, 블록은 그 안의 좌석 묶음, 열은 좌석 줄, 번호는 그 줄에서의 좌석 번호입니다. 예를 들어 A1 블록 3열 5번은 A구역의 A1 블록에 있는 3열 5번 좌석입니다.</p></details>
     <details><summary>연석과 비연석의 차이는?</summary><p>이 서비스에서 연석은 같은 블록·열의 연속된 번호를 뜻합니다. 예를 들어 5번과 6번은 연석이지만 1번과 3번은 비연석입니다. 연석 조건을 해제해도 같은 블록·열 안에서만 좌석을 찾습니다.</p></details>
-    <details><summary>학생 할인은 어떻게 적용되나요?</summary><p>가상 한빛야구장에서는 B구역의 학생 본인 좌석 한 장당 2,000원을 할인합니다. A구역과 C구역은 제외되며, 학생이 아닌 일행은 일반 요금을 적용합니다.</p></details>
+    <details><summary>학생 할인은 어떻게 적용되나요?</summary><p>가상 잠실야구장 안내 기준 B구역의 학생 본인 좌석 한 장당 2,000원을 할인합니다. A구역과 C구역은 제외되며, 학생이 아닌 일행은 일반 요금을 적용합니다.</p></details>
     <details><summary>전체 예산에는 무엇이 포함되나요?</summary><p>입력하는 예산은 일행 전체의 입장권 예산입니다. 가상 경기의 예매 수수료는 0원이며, 교통비나 식비는 이 계산에 포함하지 않습니다.</p></details>
   </div>
   <p class="guide-note">가상 구장 안내 출처: 구역별_관람_안내 · 요금과_할인 · 서비스 명세(SPEC.md). 추천 가능 여부와 가격은 조회 시점의 가상 좌석 데이터로 계산합니다.</p>
@@ -279,7 +279,7 @@ const form=document.querySelector('form'),out=document.querySelector('#out'),won
 let requestInFlight=false,hasResult=false;
 function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 
-const questionPresets=[{"id":"cheer","title":"친구와 신나는 응원","description":"2명 · 5만 원 · 연석","people":2,"students":0,"budget":50000,"preference":"응원","together":true,"goal":"친구랑 둘이 총 5만 원 안에서 응원단 가까이에 붙어 앉을 수 있는 좌석을 추천해 줘."},{"id":"student","title":"학생 할인 받기","description":"학생 2명 · 3만 5천 원 · 비연석 허용","people":2,"students":2,"budget":35000,"preference":"응원","together":false,"goal":"학생 두 명이 총 3만 5천 원 안에서 할인받을 수 있는 응원 좌석을 찾아 줘. 떨어져 앉아도 괜찮아."},{"id":"cheap","title":"가장 저렴하게 관람","description":"1명 · 2만 원 · 분위기 무관","people":1,"students":0,"budget":20000,"preference":"상관없음","together":false,"goal":"혼자 총 2만 원 안에서 관람할 수 있는 가장 저렴한 좌석을 추천해 줘. 분위기는 상관없어."},{"id":"view","title":"경기에 집중하기","description":"2명 · 6만 원 · 연석","people":2,"students":0,"budget":60000,"preference":"경기 관람","together":true,"goal":"두 명이 총 6만 원 안에서 붙어 앉아 경기 전체를 보기 좋은 좌석을 추천해 줘."}];
+const questionPresets=[{"id":"cheer","title":"친구와 신나는 응원","description":"2명 · 5만 원 · 연석","people":2,"students":0,"budget":50000,"preference":"응원","together":true,"goal":"친구랑 둘이 총 5만 원 안에서 1루 응원단 가까이에 붙어 앉을 수 있는 좌석을 추천해 줘."},{"id":"student","title":"학생 할인 받기","description":"학생 2명 · 3만 5천 원 · 비연석 허용","people":2,"students":2,"budget":35000,"preference":"응원","together":false,"goal":"학생 두 명이 총 3만 5천 원 안에서 할인받을 수 있는 응원 좌석을 찾아 줘. 떨어져 앉아도 괜찮아."},{"id":"cheap","title":"가장 저렴하게 관람","description":"1명 · 2만 원 · 분위기 무관","people":1,"students":0,"budget":20000,"preference":"상관없음","together":false,"goal":"혼자 총 2만 원 안에서 관람할 수 있는 가장 저렴한 좌석을 추천해 줘. 분위기는 상관없어."},{"id":"view","title":"경기에 집중하기","description":"2명 · 6만 원 · 연석","people":2,"students":0,"budget":60000,"preference":"경기 관람","together":true,"goal":"두 명이 총 6만 원 안에서 붙어 앉아 경기 전체를 보기 좋은 좌석을 추천해 줘."}];
 function applyPreset(p,get){
   for(const id of ['people','students','budget','preference','goal'])get(id).value=String(p[id]);
   get('together').checked=p.together;
